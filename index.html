@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D’ Chico Papelería Online</title>
+<meta name="claude:search" content="Tienda en línea de D’ Chico Internet y Papelería, San Juan de la Maguana. Catálogo de útiles escolares, oficina, impresiones y servicios de internet con carrito y pedido por WhatsApp. Diseño con paleta suave y cálida de crema, terracota y cacao con tonos salvia, rosa y azul apagados, con íconos.">
+<meta name="theme-color" content="#4A2C24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23D8875E%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2210%22%20width%3D%2236%22%20height%3D%2244%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%234A2C24%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M27%2022h7a10%2010%200%200%201%200%2020h-7z%22%20fill%3D%22none%22%20stroke%3D%22%234A2C24%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20fill%3D%22%234A2C24%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2220%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2244%22%20r%3D%223.5%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#FBF5EE;--surface:#FFFDF9;--head:#4A2C24;--onhead:#FBF5EE;--ink:#4A2C24;--edge:#6B4A3F;--bord:#D8C3B2;--shade:#E6D5C6;--btn:#B4532F;--onbtn:#FFF8F0;--mark:#F0D5A8;--onmark:#4A2C24;--acc:#E9C4A8;--text:#33201B;--muted:#6F5A52;--line:#E6D8CB;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241714;--surface:#2F201B;--head:#1A100D;--ink:#F0CDB8;--edge:#A9806E;--bord:#4F3A31;--shade:#150C09;--btn:#D98A63;--onbtn:#2A1410;--mark:#E6C58F;--onmark:#2A1410;--text:#F6EDE4;--muted:#D2BBAE;--line:#4A3730;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241714;--surface:#2F201B;--head:#1A100D;--ink:#F0CDB8;--edge:#A9806E;--bord:#4F3A31;--shade:#150C09;--btn:#D98A63;--onbtn:#2A1410;--mark:#E6C58F;--onmark:#2A1410;--text:#F6EDE4;--muted:#D2BBAE;--line:#4A3730;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 5rem);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font:17px/1.55 "Nunito","Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--head)}
+h1,h2,h3,h4,.brand{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;font-weight:600;line-height:1.15}
+a{color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.ic{width:1.5em;height:1.5em}
+.logo{width:46px;height:46px;flex:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;padding:.6rem 1rem;background:var(--head);color:var(--onhead);border-bottom:3px solid var(--acc)}
+.marca{display:flex;align-items:center;gap:.6rem;color:var(--onhead);text-decoration:none}
+.brand{font-size:1.3rem;display:block}
+.sub{font-size:.8rem;opacity:.85;display:block;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-left:auto}
+nav a{color:var(--onhead);text-decoration:none}
+nav a:hover{color:var(--btn)}
+button,.btn{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--edge);background:var(--btn);color:var(--onbtn);border-radius:10px;padding:.5rem 1rem;text-decoration:none;display:inline-block;box-shadow:3px 3px 0 var(--shade)}
+button:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shade)}
+button.sec,.btn.sec{background:var(--surface);color:var(--ink)}
+header button{box-shadow:none;border-color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto}
+.hero{background-color:var(--head);color:var(--onhead);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:30px 30px;padding:3rem 1rem}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
+.hero .logo{width:84px;height:84px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.6rem 0 .8rem}
+.hero mark{background:var(--mark);color:var(--onmark);padding:0 .25em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{font-size:1.15rem;max-width:44ch;margin:0 0 1.3rem}
+.hero .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero .btn{border-color:var(--acc);box-shadow:none}
+.hero .btn.sec{background:transparent;color:var(--onhead);border-color:var(--onhead)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.tile{aspect-ratio:1;display:grid;place-items:center;background:var(--surface);color:var(--ink);border:3px solid var(--acc);border-radius:18px}
+.tile:nth-child(odd){transform:rotate(-4deg)}
+.tile:nth-child(even){transform:rotate(3deg)}
+.tile .ic{width:55%;height:55%;stroke-width:1.8}
+section{padding:2.2rem 1rem}
+h2{font-size:1.9rem;color:var(--ink);margin:0 0 1rem}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.caja,.card,li.paso{background:var(--surface);border:2px solid var(--bord);border-radius:14px}
+.caja,.card{box-shadow:3px 3px 0 var(--shade)}
+.caja{padding:1.1rem}
+.caja h3{margin:.4rem 0 .2rem;font-size:1.3rem;color:var(--ink)}
+.caja p{margin:0}
+.ico,.pic{display:grid;place-items:center;border:2px solid var(--bord);border-radius:12px;background:color-mix(in srgb,var(--tile) 40%,var(--surface));color:var(--ink);overflow:hidden}
+.ico{width:60px;height:60px}
+.ico .ic{width:36px;height:36px}
+ol.pasos{list-style:none;counter-reset:p;padding:0;margin:0;display:grid;gap:.8rem;max-width:640px}
+li.paso{counter-increment:p;display:flex;gap:.8rem;align-items:center;padding:.7rem 1rem}
+li.paso::before{content:counter(p);flex:none;width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:50%;background:var(--btn);color:var(--onbtn);font:700 1.2rem "Fredoka",sans-serif;border:2px solid var(--edge)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.chips button{background:var(--surface);color:var(--ink);border-radius:999px;padding:.3rem .9rem;box-shadow:none}
+.chips button[aria-pressed="true"]{background:var(--head);color:var(--onhead);border-color:var(--acc)}
+h3.cat{display:flex;align-items:center;gap:.7rem;margin:2rem 0 .9rem;font-size:1.5rem;color:var(--ink)}
+h3.cat .ic{width:46px;height:46px;padding:8px;border:2px solid var(--bord);border-radius:12px;background:color-mix(in srgb,var(--tile) 55%,var(--surface))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.1rem}
+.card{padding:.9rem;display:flex;flex-direction:column;gap:.4rem}
+.pic{height:100px}
+.pic .ic{width:60px;height:60px}
+.pic img{width:100%;height:100%;object-fit:cover}
+.card h4{margin:0;font-size:1.1rem}
+.price{font:700 1.3rem "Fredoka",sans-serif;color:var(--ink)}
+.tag{font-size:.85rem;font-weight:700;color:var(--muted)}
+.tag.of{align-self:flex-start;color:var(--onbtn);background:var(--btn);padding:.05rem .55rem;border-radius:6px;font-weight:800}
+.card button{margin-top:auto}
+details{background:var(--surface);border:2px solid var(--bord);border-radius:10px;padding:.7rem 1rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:800;color:var(--ink)}
+footer{padding:1.8rem 1rem;background:var(--head);color:var(--onhead);border-top:3px solid var(--acc)}
+footer a{color:var(--acc)}
+#cart{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--surface);border-left:3px solid var(--bord);padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px));overflow:auto;z-index:20;transform:translateX(100%);visibility:hidden;transition:transform .2s,visibility .2s}
+#cart.open{transform:none;visibility:visible}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.qty button{padding:.1rem .6rem;box-shadow:none}
+label{display:block;margin-top:.7rem;font-weight:800}
+input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var(--edge);border-radius:8px;background:var(--bg);color:var(--text)}
+#msg{margin-top:.6rem;font-weight:800}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(6,1fr);gap:.4rem}nav{margin-left:0}}
+@media (prefers-reduced-motion:reduce){#cart{transition:none}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#D8875E"/><rect x="15" y="10" width="36" height="44" rx="6" fill="#fff" stroke="#4A2C24" stroke-width="4"/><path d="M27 22h7a10 10 0 0 1 0 20h-7z" fill="none" stroke="#4A2C24" stroke-width="5" stroke-linejoin="round"/><g fill="#4A2C24"><circle cx="15" cy="20" r="3.5"/><circle cx="15" cy="32" r="3.5"/><circle cx="15" cy="44" r="3.5"/></g></symbol></svg>
+<header>
+  <a class="marca" href="#inicio" aria-label="D’ Chico, ir al inicio">
+    <svg class="logo" role="img" aria-label="Logo de D’ Chico"><use href="#logo"/></svg>
+    <span><span class="brand">D’ Chico</span><span class="sub">Internet y Papelería</span></span>
+  </a>
+  <nav aria-label="Menú">
+    <a href="#inicio">Inicio</a><a href="#como">Cómo pedir</a><a href="#catalogo">Catálogo</a><a href="#politicas">Políticas</a><a href="#contacto">Contacto</a>
+  </nav>
+  <button id="abrirCarro" type="button">Carrito (<span id="cuenta">0</span>)</button>
+</header>
+
+<div id="vista-inicio">
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <svg class="logo" role="img" aria-label="Logo de D’ Chico"><use href="#logo"/></svg>
+      <h1>Todo para tu clase, <mark>a un clic.</mark></h1>
+      <p>Útiles escolares, material de oficina, impresiones y servicios de internet en San Juan de la Maguana. Elige en línea y retira en tienda o pide entrega.</p>
+      <div class="btns"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn sec" href="#como">Cómo pedir</a></div>
+    </div>
+    <div class="tiles" aria-hidden="true">
+      <div class="tile" data-ic="notebook"></div><div class="tile" data-ic="pencil"></div><div class="tile" data-ic="ruler"></div>
+      <div class="tile" data-ic="printer"></div><div class="tile" data-ic="scissors"></div><div class="tile" data-ic="world"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lo que encuentras</h2>
+    <div class="tres">
+      <div class="caja"><div class="ico" style="--tile:#E2A07F" data-ic="notebook"></div><h3>Papelería</h3><p>Cuadernos, escritura, papel, arte, oficina, carpetas y geometría.</p></div>
+      <div class="caja"><div class="ico" style="--tile:#E4B1B6" data-ic="printer"></div><h3>Impresiones y copias</h3><p>Impresión en blanco y negro o a color, fotocopias, encuadernado y plastificado.</p></div>
+      <div class="caja"><div class="ico" style="--tile:#A9BFA0" data-ic="world"></div><h3>Internet y servicios</h3><p>Internet por tiempo, digitación, escaneo y ayuda con trámites en línea.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <h2>Cómo pedir</h2>
+    <ol class="pasos">
+      <li class="paso">Elige tus productos en el catálogo y agrégalos al carrito.</li>
+      <li class="paso">Abre el carrito, revisa el total y completa tus datos.</li>
+      <li class="paso">Envía el pedido por WhatsApp. Te confirmamos y lo preparamos.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="politicas">
+  <div class="wrap">
+    <h2>Políticas</h2>
+    <details><summary>Envíos</summary><p>Retiro gratis en tienda. Entrega a domicilio dentro de San Juan de la Maguana; el costo se confirma por WhatsApp.</p></details>
+    <details><summary>Devoluciones</summary><p>Aceptamos cambios de útiles sin abrir dentro de 3 días con el recibo. Las impresiones y los servicios no se devuelven.</p></details>
+    <details><summary>Privacidad</summary><p>Usamos tu nombre y teléfono solo para atender tu pedido. No compartimos tus datos.</p></details>
+  </div>
+</section>
+</div>
+
+<div id="vista-catalogo" hidden>
+<section id="tienda">
+  <div class="wrap">
+    <h2>Catálogo</h2>
+    <div class="chips" id="filtros" role="group" aria-label="Categorías"></div>
+    <div id="lista"></div>
+  </div>
+</section>
+</div>
+
+<footer id="contacto">
+  <div class="wrap">
+    <p><strong>D’ Chico Internet y Papelería</strong><br>Dr. Joaquín Balaguer esq., San Juan de la Maguana<br>Tel. <a href="tel:+18092697307">809-269-7307</a> · <a href="https://maps.google.com/?cid=2020641234584858170" target="_blank" rel="noopener">Ver en el mapa</a></p>
+    <p>Proyecto final de Comercio Electrónico (SIS-015). Los pagos son simulados: el pedido se confirma por WhatsApp.</p>
+  </div>
+</footer>
+
+<aside id="cart" aria-label="Carrito de compras">
+  <button class="sec" id="cerrarCarro" type="button">Cerrar</button>
+  <h2>Tu pedido</h2>
+  <div id="items"></div>
+  <p><strong>Total: <span id="total">RD$ 0</span></strong></p>
+  <form id="pedido">
+    <label for="nombre">Nombre</label><input id="nombre" required>
+    <label for="tel">Teléfono</label><input id="tel" type="tel" required>
+    <label for="entrega">Entrega</label>
+    <select id="entrega"><option>Retiro en tienda</option><option>Entrega a domicilio</option></select>
+    <div id="dirBox" hidden><label for="dir">Dirección de entrega</label><input id="dir"></div>
+    <label for="pago">Forma de pago</label>
+    <select id="pago"><option>Efectivo</option><option>Transferencia</option></select>
+    <div id="efBox"><label for="efectivo">¿Con cuánto pagarás? (RD$)</label><input id="efectivo" type="number" min="0" step="1" inputmode="numeric"></div>
+    <p id="trNota" hidden>Después de enviar el pedido, adjunta en WhatsApp la foto del comprobante de la transferencia.</p>
+    <p><button type="submit">Enviar pedido por WhatsApp</button></p>
+  </form>
+  <p id="msg" role="status"></p>
+  <div id="alt" hidden>
+    <label for="resumen">Si WhatsApp no abre, copia este texto y envíalo al 809-269-7307:</label>
+    <textarea id="resumen" rows="7" readonly></textarea>
+  </div>
+</aside>
+
+<script>
+/* ===== 1. EDITA AQUÍ: WhatsApp del negocio (código de país + número, sin signos) ===== */
+const WHATSAPP = "18092697307";
+
+/* ===== 2. EDITA AQUÍ: catálogo. Cada producto: [icono (nombre de ícono Tabler), nombre, precio, oferta (1 o 0), foto opcional "fotos/x.jpg"]. El precio puede ser un número, T(pequeño,mediano,grande), TF(pequeña,mediana,grande) o L(carta,legal) ===== */
+const T  = (a, b, c) => [["Pequeño", a], ["Mediano", b], ["Grande", c]];
+const TF = (a, b, c) => [["Pequeña", a], ["Mediana", b], ["Grande", c]];
+const L  = (a, b) => [["Carta", a], ["Legal", b]];
+const CATALOGO = [
+ {cat:"Cuadernos y libretas", icono:"notebook", color:"#E2A07F", items:[["notebook","Cuaderno 100 hojas",T(40,60,85),1],["book","Cuaderno 200 hojas",T(80,110,150),0],["notes","Libreta de apuntes",TF(30,45,65),0],["photo-edit","Cuaderno de dibujo",T(60,90,130),0],["note","Block de notas adhesivas",T(30,50,80),0]]},
+ {cat:"Escritura", icono:"pencil", color:"#E4B1B6", items:[["pencil","Lápiz de grafito",10,0],["ballpen","Bolígrafo azul",15,1],["writing","Marcador permanente",35,0],["highlight","Resaltador",30,0],["eraser","Borrador y sacapuntas",20,0]]},
+ {cat:"Papel y cartulina", icono:"file-text", color:"#A9BFA0", items:[["files","Resma de papel",L(350,420),0],["rectangle-vertical","Cartulina blanca",TF(10,15,25),0],["file","Papel de construcción",L(10,14),0],["confetti","Papel crepé",20,0],["file-stack","Papel bond (paquete de 50)",L(100,120),0]]},
+ {cat:"Arte y manualidades", icono:"brush", color:"#A7BCD6", items:[["bottle","Pega blanca",TF(25,40,70),0],["scissors","Tijera escolar",TF(30,45,70),0],["palette","Pintura acrílica (set)",T(90,150,230),0],["brush","Pinceles (set de 6)",80,1],["shape","Plastilina",TF(20,35,60),0]]},
+ {cat:"Oficina", icono:"paperclip", color:"#E3C16F", items:[["pin","Grapadora",TF(100,150,220),0],["box","Grapas (caja)",40,0],["circle-dotted","Perforadora",180,0],["paperclip","Clips (caja)",T(20,30,45),0],["bandage","Cinta adhesiva",TF(15,25,45),0]]},
+ {cat:"Carpetas y archivo", icono:"folder", color:"#E2A07F", items:[["folder","Carpeta con ganchos",L(40,50),0],["folders","Folder manila",L(8,10),1],["mail","Sobre manila",T(6,10,16),0],["file-check","Protector de hojas",L(5,7),0],["archive","Archivador de palanca",L(220,260),0]]},
+ {cat:"Geometría y medición", icono:"ruler", color:"#E4B1B6", items:[["ruler","Regla",[["15 cm",12],["30 cm",20],["50 cm",35]],0],["ruler-2","Juego de geometría",90,0],["compass","Compás",60,0],["angle","Transportador",15,0],["calculator","Calculadora básica",250,0]]},
+ {cat:"Tecnología y accesorios", icono:"devices", color:"#A9BFA0", items:[["usb","Memoria USB",[["16 GB",450],["32 GB",600],["64 GB",850]],0],["headphones","Audífonos",300,0],["mouse","Mouse USB",350,0],["plug-connected","Cable de carga USB-C",250,1],["battery","Pilas AA (par)",60,0]]},
+ {cat:"Impresiones y copias", icono:"printer", color:"#A7BCD6", items:[["printer","Impresión blanco y negro (página)",L(5,7),0],["color-swatch","Impresión a color (página)",L(15,20),1],["copy","Fotocopia (página)",L(3,5),0],["books","Encuadernado en espiral",T(60,100,160),0],["layers-subtract","Plastificado (hoja)",L(50,70),0]]},
+ {cat:"Servicios de internet", icono:"world", color:"#E3C16F", items:[["world","Internet por hora",40,0],["clock","Internet por 30 minutos",25,0],["keyboard","Digitación de documento (página)",50,0],["scan","Escaneo de documento",20,1],["building-bank","Ayuda con trámites en línea",100,0]]}
+];
+
+/* Íconos: Tabler Icons (MIT, tabler.io/icons) */
+const IC = {"angle": "<path d=\"M21 19h-18l9 -15\" /> <path d=\"M20.615 15.171h.015\" /> <path d=\"M19.515 11.771h.015\" /> <path d=\"M17.715 8.671h.015\" /> <path d=\"M15.415 5.971h.015\" />", "archive": "<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />", "ballpen": "<path d=\"M14 6l7 7l-4 4\" /> <path d=\"M5.828 18.172a2.828 2.828 0 0 0 4 0l10.586 -10.586a2 2 0 0 0 0 -2.829l-1.171 -1.171a2 2 0 0 0 -2.829 0l-10.586 10.586a2.828 2.828 0 0 0 0 4\" /> <path d=\"M4 20l1.768 -1.768\" />", "bandage": "<path d=\"M14 12l0 .01\" /> <path d=\"M10 12l0 .01\" /> <path d=\"M12 10l0 .01\" /> <path d=\"M12 14l0 .01\" /> <path d=\"M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7\" />", "battery": "<path d=\"M6 7h11a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2\" />", "book": "<path d=\"M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /> <path d=\"M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /> <path d=\"M3 6l0 13\" /> <path d=\"M12 6l0 13\" /> <path d=\"M21 6l0 13\" />", "books": "<path d=\"M5 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14\" /> <path d=\"M9 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14\" /> <path d=\"M5 8h4\" /> <path d=\"M9 16h4\" /> <path d=\"M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041\" /> <path d=\"M14 9l4 -1\" /> <path d=\"M16 16l3.923 -.98\" />", "bottle": "<path d=\"M10 5h4v-2a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v2\" /> <path d=\"M14 3.5c0 1.626 .507 3.212 1.45 4.537l.05 .07a8.093 8.093 0 0 1 1.5 4.694v6.199a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6.2c0 -1.682 .524 -3.322 1.5 -4.693l.05 -.07a7.823 7.823 0 0 0 1.45 -4.537\" /> <path d=\"M7 14.803a2.4 2.4 0 0 0 1 -.803a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 1 -.805\" />", "box": "<path d=\"M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5\" /> <path d=\"M12 12l8 -4.5\" /> <path d=\"M12 12l0 9\" /> <path d=\"M12 12l-8 -4.5\" />", "brush": "<path d=\"M3 21v-4a4 4 0 1 1 4 4h-4\" /> <path d=\"M21 3a16 16 0 0 0 -12.8 10.2\" /> <path d=\"M21 3a16 16 0 0 1 -10.2 12.8\" /> <path d=\"M10.6 9a9 9 0 0 1 4.4 4.4\" />", "building-bank": "<path d=\"M3 21l18 0\" /> <path d=\"M3 10l18 0\" /> <path d=\"M5 6l7 -3l7 3\" /> <path d=\"M4 10l0 11\" /> <path d=\"M20 10l0 11\" /> <path d=\"M8 14l0 3\" /> <path d=\"M12 14l0 3\" /> <path d=\"M16 14l0 3\" />", "calculator": "<path d=\"M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1\" /> <path d=\"M8 14l0 .01\" /> <path d=\"M12 14l0 .01\" /> <path d=\"M16 14l0 .01\" /> <path d=\"M8 17l0 .01\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M16 17l0 .01\" />", "circle-dotted": "<path d=\"M7.5 4.21l0 .01\" /> <path d=\"M4.21 7.5l0 .01\" /> <path d=\"M3 12l0 .01\" /> <path d=\"M4.21 16.5l0 .01\" /> <path d=\"M7.5 19.79l0 .01\" /> <path d=\"M12 21l0 .01\" /> <path d=\"M16.5 19.79l0 .01\" /> <path d=\"M19.79 16.5l0 .01\" /> <path d=\"M21 12l0 .01\" /> <path d=\"M19.79 7.5l0 .01\" /> <path d=\"M16.5 4.21l0 .01\" /> <path d=\"M12 3l0 .01\" />", "clock": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />", "color-swatch": "<path d=\"M19 3h-4a2 2 0 0 0 -2 2v12a4 4 0 0 0 8 0v-12a2 2 0 0 0 -2 -2\" /> <path d=\"M13 7.35l-2 -2a2 2 0 0 0 -2.828 0l-2.828 2.828a2 2 0 0 0 0 2.828l9 9\" /> <path d=\"M7.3 13h-2.3a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h12\" /> <path d=\"M17 17l0 .01\" />", "compass": "<path d=\"M8 16l2 -6l6 -2l-2 6l-6 2\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 3l0 2\" /> <path d=\"M12 19l0 2\" /> <path d=\"M3 12l2 0\" /> <path d=\"M19 12l2 0\" />", "confetti": "<path d=\"M4 5h2\" /> <path d=\"M5 4v2\" /> <path d=\"M11.5 4l-.5 2\" /> <path d=\"M18 5h2\" /> <path d=\"M19 4v2\" /> <path d=\"M15 9l-1 1\" /> <path d=\"M18 13l2 -.5\" /> <path d=\"M18 19h2\" /> <path d=\"M19 18v2\" /> <path d=\"M14 16.518l-6.518 -6.518l-4.39 9.58a1 1 0 0 0 1.329 1.329l9.579 -4.39\" />", "copy": "<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />", "devices": "<path d=\"M13 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-10\" /> <path d=\"M18 8v-3a1 1 0 0 0 -1 -1h-13a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h9\" /> <path d=\"M16 9h2\" />", "eraser": "<path d=\"M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3\" /> <path d=\"M18 13.3l-6.3 -6.3\" />", "file": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" />", "file-check": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 15l2 2l4 -4\" />", "file-stack": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4\" /> <path d=\"M5 21h14\" /> <path d=\"M5 18h14\" /> <path d=\"M5 15h14\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "files": "<path d=\"M15 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2\" /> <path d=\"M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2\" />", "folder": "<path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2\" />", "folders": "<path d=\"M9 3h3l2 2h5a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M17 16v2a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h2\" />", "headphones": "<path d=\"M4 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3\" /> <path d=\"M15 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3\" /> <path d=\"M4 15v-3a8 8 0 0 1 16 0v3\" />", "highlight": "<path d=\"M3 19h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M12.5 5.5l4 4\" /> <path d=\"M4.5 13.5l4 4\" /> <path d=\"M21 15v4h-8l4 -4l4 0\" />", "keyboard": "<path d=\"M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2l0 -8\" /> <path d=\"M6 10l0 .01\" /> <path d=\"M10 10l0 .01\" /> <path d=\"M14 10l0 .01\" /> <path d=\"M18 10l0 .01\" /> <path d=\"M6 14l0 .01\" /> <path d=\"M18 14l0 .01\" /> <path d=\"M10 14l4 .01\" />", "layers-subtract": "<path d=\"M8 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8\" /> <path d=\"M16 16v2a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h2\" />", "mail": "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M3 7l9 6l9 -6\" />", "mouse": "<path d=\"M6 7a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-4a4 4 0 0 1 -4 -4l0 -10\" /> <path d=\"M12 7l0 4\" />", "note": "<path d=\"M13 20l7 -7\" /> <path d=\"M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7\" />", "notebook": "<path d=\"M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18\" /> <path d=\"M13 8l2 0\" /> <path d=\"M13 12l2 0\" />", "notes": "<path d=\"M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M9 7l6 0\" /> <path d=\"M9 11l6 0\" /> <path d=\"M9 15l4 0\" />", "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "paperclip": "<path d=\"M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5 -6.5a3 3 0 0 0 -6 -6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5 -6.5\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />", "photo-edit": "<path d=\"M15 8h.01\" /> <path d=\"M11 20h-4a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v4\" /> <path d=\"M4 15l4 -4c.928 -.893 2.072 -.893 3 0l3 3\" /> <path d=\"M14 14l1 -1c.31 -.298 .644 -.497 .987 -.596\" /> <path d=\"M18.42 15.61a2.1 2.1 0 0 1 2.97 2.97l-3.39 3.42h-3v-3l3.42 -3.39\" />", "pin": "<path d=\"M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4\" /> <path d=\"M9 15l-4.5 4.5\" /> <path d=\"M14.5 4l5.5 5.5\" />", "plug-connected": "<path d=\"M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5\" /> <path d=\"M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5\" /> <path d=\"M3 21l2.5 -2.5\" /> <path d=\"M18.5 5.5l2.5 -2.5\" /> <path d=\"M10 11l-2 2\" /> <path d=\"M13 14l-2 2\" />", "printer": "<path d=\"M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2\" /> <path d=\"M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4\" /> <path d=\"M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4\" />", "rectangle-vertical": "<path d=\"M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14\" />", "ruler": "<path d=\"M5 4h14a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-7a1 1 0 0 0 -1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1\" /> <path d=\"M4 8l2 0\" /> <path d=\"M4 12l3 0\" /> <path d=\"M4 16l2 0\" /> <path d=\"M8 4l0 2\" /> <path d=\"M12 4l0 3\" /> <path d=\"M16 4l0 2\" />", "ruler-2": "<path d=\"M17 3l4 4l-14 14l-4 -4l14 -14\" /> <path d=\"M16 7l-1.5 -1.5\" /> <path d=\"M13 10l-1.5 -1.5\" /> <path d=\"M10 13l-1.5 -1.5\" /> <path d=\"M7 16l-1.5 -1.5\" />", "scan": "<path d=\"M5 12h14\" /> <path d=\"M3 7v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M3 17v2a2 2 0 0 0 2 2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M17 21h2a2 2 0 0 0 2 -2v-2\" />", "scissors": "<path d=\"M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.6 8.6l10.4 10.4\" /> <path d=\"M8.6 15.4l10.4 -10.4\" />", "shape": "<path d=\"M3 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M3 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M5 7l0 10\" /> <path d=\"M7 5l10 0\" /> <path d=\"M7 19l10 0\" /> <path d=\"M19 7l0 10\" />", "usb": "<path d=\"M10 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M12 17v-11.5\" /> <path d=\"M7 10v3l5 3\" /> <path d=\"M12 14.5l5 -2v-2.5\" /> <path d=\"M16 10h2v-2h-2l0 2\" /> <path d=\"M6 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M10 5.5h4l-2 -2.5l-2 2.5\" />", "world": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M3.6 9h16.8\" /> <path d=\"M3.6 15h16.8\" /> <path d=\"M11.5 3a17 17 0 0 0 0 18\" /> <path d=\"M12.5 3a17 17 0 0 1 0 18\" />", "writing": "<path d=\"M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2\" /> <path d=\"M16 7h4\" /> <path d=\"M18 19h-13a2 2 0 1 1 0 -4h4a2 2 0 1 0 0 -4h-3\" />"};
+const svg = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ""}</svg>`;
+
+/* ===== A partir de aquí no cambies nada ===== */
+let n = 0;
+const PRODUCTOS = [];
+CATALOGO.forEach(c => c.items.forEach(([icono, nombre, precio, oferta, img]) =>
+  PRODUCTOS.push({id:++n, cat:c.cat, color:c.color, icono, nombre, vars:Array.isArray(precio) ? precio : [["", precio]], oferta:!!oferta, img:img || ""})));
+const CATEGORIAS = ["Todos", ...CATALOGO.map(c => c.cat), "Ofertas"];
+const carro = {};
+let filtro = "Todos";
+const $ = id => document.getElementById(id);
+const dinero = v => "RD$ " + v.toLocaleString("es-DO");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function pintarFiltros(){
+  $("filtros").innerHTML = CATEGORIAS.map(c =>
+    `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)}</button>`).join("");
+}
+function tarjeta(p){
+  const v = p.vars;
+  const sel = v.length > 1
+    ? `<select aria-label="Tamaño de ${esc(p.nombre)}">${v.map((x, i) => `<option value="${i}">${esc(x[0])} · ${dinero(x[1])}</option>`).join("")}</select>`
+    : "";
+  return `<article class="card">
+    <div class="pic" style="--tile:${p.color}">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}">` : svg(p.icono)}</div>
+    <h4>${esc(p.nombre)}</h4>
+    <span class="tag${p.oferta ? " of" : ""}">${p.oferta ? "En oferta" : esc(p.cat)}</span>
+    <span class="price">${v.length > 1 ? "Desde " : ""}${dinero(v[0][1])}</span>${sel}
+    <button type="button" data-add="${p.id}">Agregar al carrito</button>
+  </article>`;
+}
+function pintarProductos(){
+  const html = CATALOGO.map(c => {
+    const ps = PRODUCTOS.filter(p => p.cat === c.cat &&
+      (filtro === "Todos" || filtro === c.cat || (filtro === "Ofertas" && p.oferta)));
+    return ps.length ? `<h3 class="cat" style="--tile:${c.color}">${svg(c.icono)}${esc(c.cat)}</h3><div class="grid">${ps.map(tarjeta).join("")}</div>` : "";
+  }).join("");
+  $("lista").innerHTML = html || "<p>No hay productos en esta categoría.</p>";
+}
+function pintarCarro(){
+  const ids = Object.keys(carro);
+  let total = 0, cuenta = 0;
+  $("items").innerHTML = ids.length ? ids.map(id => {
+    const [pid, vi] = id.split(":"), p = PRODUCTOS.find(x => x.id == pid), vv = p.vars[vi], q = carro[id];
+    total += vv[1] * q; cuenta += q;
+    return `<div class="row"><span>${esc(p.nombre)}${vv[0] ? " (" + esc(vv[0]) + ")" : ""}<br>${dinero(vv[1] * q)}</span>
+      <span class="qty"><button class="sec" type="button" data-menos="${id}" aria-label="Quitar uno">−</button> ${q}
+      <button class="sec" type="button" data-mas="${id}" aria-label="Agregar uno">+</button></span></div>`;
+  }).join("") : "<p>Tu carrito está vacío. Agrega productos del catálogo.</p>";
+  $("total").textContent = dinero(total);
+  $("cuenta").textContent = cuenta;
+}
+function cambiar(id, d){
+  carro[id] = (carro[id] || 0) + d;
+  if (carro[id] <= 0) delete carro[id];
+  pintarCarro();
+}
+
+$("filtros").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  filtro = b.dataset.cat; pintarFiltros(); pintarProductos();
+});
+$("lista").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const s = b.closest(".card").querySelector("select");
+  cambiar(b.dataset.add + ":" + (s ? s.value : 0), 1);
+});
+$("items").addEventListener("click", e => {
+  const m = e.target.closest("[data-mas]"), q = e.target.closest("[data-menos]");
+  if (m) cambiar(m.dataset.mas, 1);
+  if (q) cambiar(q.dataset.menos, -1);
+});
+$("abrirCarro").addEventListener("click", () => { $("cart").classList.add("open"); $("cerrarCarro").focus(); });
+$("cerrarCarro").addEventListener("click", () => $("cart").classList.remove("open"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("cart").classList.remove("open"); });
+
+$("pedido").addEventListener("submit", e => {
+  e.preventDefault();
+  const ids = Object.keys(carro);
+  if (!ids.length){ $("msg").textContent = "Agrega al menos un producto antes de enviar."; return; }
+  let total = 0;
+  const lineas = ids.map(id => {
+    const [pid, vi] = id.split(":"), p = PRODUCTOS.find(x => x.id == pid), vv = p.vars[vi];
+    total += vv[1] * carro[id];
+    return `- ${carro[id]} x ${p.nombre}${vv[0] ? " (" + vv[0] + ")" : ""}: ${dinero(vv[1] * carro[id])}`;
+  });
+  const dom = $("entrega").value === "Entrega a domicilio";
+  const efectivo = $("pago").value === "Efectivo";
+  let pagaCon = 0;
+  if (dom && !$("dir").value.trim()){ $("msg").textContent = "Escribe la dirección de entrega."; return; }
+  if (efectivo){
+    pagaCon = Number($("efectivo").value);
+    if (!pagaCon || pagaCon < total){ $("msg").textContent = "Indica con cuánto pagarás en efectivo (debe cubrir el total)."; return; }
+  }
+  const texto = [
+    "Pedido D’ Chico Papelería Online", ...lineas, `Total: ${dinero(total)}`,
+    `Nombre: ${$("nombre").value.trim()}`, `Teléfono: ${$("tel").value.trim()}`,
+    `Entrega: ${$("entrega").value}` + (dom ? ` (${$("dir").value.trim()})` : ""),
+    `Pago: ${$("pago").value}`,
+    efectivo ? `Pagaré con ${dinero(pagaCon)}. Devuelta a llevar: ${dinero(pagaCon - total)}`
+             : "Pagaré por transferencia y adjunto aquí la foto del comprobante."
+  ].join("\n");
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  const a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Abrir WhatsApp y enviar el pedido";
+  $("msg").textContent = efectivo ? "Pedido listo. " : "Pedido listo. Recuerda adjuntar en WhatsApp la foto del comprobante de la transferencia. ";
+  $("msg").appendChild(a);
+  $("resumen").value = texto;
+  $("alt").hidden = false;
+  window.location.href = url;
+});
+
+function ruta(){
+  const h = location.hash.slice(1);
+  const enCatalogo = h === "catalogo";
+  $("vista-inicio").hidden = enCatalogo;
+  $("vista-catalogo").hidden = !enCatalogo;
+  const t = h && !enCatalogo ? document.getElementById(h) : null;
+  if (t) t.scrollIntoView(); else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", ruta);
+function formaPago(){
+  $("dirBox").hidden = $("entrega").value !== "Entrega a domicilio";
+  const ef = $("pago").value === "Efectivo";
+  $("efBox").hidden = !ef; $("trNota").hidden = ef;
+}
+$("entrega").addEventListener("change", formaPago);
+$("pago").addEventListener("change", formaPago);
+formaPago();
+document.querySelectorAll("[data-ic]").forEach(e => e.innerHTML = svg(e.dataset.ic));
+pintarFiltros(); pintarProductos(); pintarCarro(); ruta();
+</script>
+</body>
+</html>
