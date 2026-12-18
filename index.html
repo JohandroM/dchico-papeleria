@@ -90,6 +90,18 @@ footer a{color:var(--acc)}
 label{display:block;margin-top:.7rem;font-weight:800}
 input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var(--edge);border-radius:8px;background:var(--bg);color:var(--text)}
 #msg{margin-top:.6rem;font-weight:800}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:30;background:var(--btn);color:var(--onbtn);padding:.6rem 1rem;border-radius:10px}
+.skip:focus{top:1rem}
+#fondo{position:fixed;inset:0;z-index:19;background:rgba(26,16,13,.55)}
+#fondo[hidden]{display:none}
+.ayuda{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:-.1rem 0 .3rem}
+.titular{margin:.8rem 0 .5rem}.titular strong{font-size:1.1rem;color:var(--ink)}
+.bancos{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0}
+.banco{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.5rem .2rem;min-height:92px;background:var(--surface);color:var(--ink);box-shadow:none;font-size:.82rem}
+.banco img{width:48px;height:48px;border-radius:10px}
+.banco[aria-pressed="true"]{outline:3px solid var(--btn);outline-offset:1px}
+#copiaMsg{font-weight:800;color:var(--ink);min-height:1.5em;margin:.4rem 0}
+.oculto{position:fixed;opacity:0;pointer-events:none}
 @media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(6,1fr);gap:.4rem}nav{margin-left:0}}
 @media (prefers-reduced-motion:reduce){#cart{transition:none}html{scroll-behavior:auto}}
 
@@ -97,6 +109,8 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#D8875E"/><rect x="15" y="10" width="36" height="44" rx="6" fill="#fff" stroke="#4A2C24" stroke-width="4"/><path d="M27 22h7a10 10 0 0 1 0 20h-7z" fill="none" stroke="#4A2C24" stroke-width="5" stroke-linejoin="round"/><g fill="#4A2C24"><circle cx="15" cy="20" r="3.5"/><circle cx="15" cy="32" r="3.5"/><circle cx="15" cy="44" r="3.5"/></g></symbol></svg>
+<a class="skip" href="#principal">Saltar al contenido</a>
+<div id="app">
 <header>
   <a class="marca" href="#inicio" aria-label="D’ Chico, ir al inicio">
     <svg class="logo" role="img" aria-label="Logo de D’ Chico"><use href="#logo"/></svg>
@@ -108,6 +122,7 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
   <button id="abrirCarro" type="button">Carrito (<span id="cuenta">0</span>)</button>
 </header>
 
+<main id="principal">
 <div id="vista-inicio">
 <section class="hero" id="inicio">
   <div class="wrap">
@@ -165,6 +180,7 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
   </div>
 </section>
 </div>
+</main>
 
 <footer id="contacto">
   <div class="wrap">
@@ -172,22 +188,30 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
     <p>Proyecto final de Comercio Electrónico (SIS-015). Los pagos son simulados: el pedido se confirma por WhatsApp.</p>
   </div>
 </footer>
+</div>
 
-<aside id="cart" aria-label="Carrito de compras">
+<div id="fondo" hidden></div>
+<aside id="cart" role="dialog" aria-modal="true" aria-labelledby="tCarro">
   <button class="sec" id="cerrarCarro" type="button">Cerrar</button>
-  <h2>Tu pedido</h2>
+  <h2 id="tCarro">Tu pedido</h2>
   <div id="items"></div>
   <p><strong>Total: <span id="total">RD$ 0</span></strong></p>
-  <form id="pedido">
-    <label for="nombre">Nombre</label><input id="nombre" required>
-    <label for="tel">Teléfono</label><input id="tel" type="tel" required>
+  <form id="pedido" autocomplete="on">
+    <label for="nombre">Nombre</label><input id="nombre" name="name" autocomplete="name" maxlength="60" required>
+    <label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9+\(\)\- ]{7,20}" title="Solo números, por ejemplo 809-555-0000" required>
     <label for="entrega">Entrega</label>
     <select id="entrega"><option>Retiro en tienda</option><option>Entrega a domicilio</option></select>
-    <div id="dirBox" hidden><label for="dir">Dirección de entrega</label><input id="dir"></div>
+    <div id="dirBox" hidden><label for="dir">Dirección de entrega</label><span class="ayuda" id="dirAyuda">Calle, número, sector o ciudad</span><input id="dir" autocomplete="street-address" maxlength="120" aria-describedby="dirAyuda"></div>
     <label for="pago">Forma de pago</label>
     <select id="pago"><option>Efectivo</option><option>Transferencia</option></select>
-    <div id="efBox"><label for="efectivo">¿Con cuánto pagarás? (RD$)</label><input id="efectivo" type="number" min="0" step="1" inputmode="numeric"></div>
-    <p id="trNota" hidden>Después de enviar el pedido, adjunta en WhatsApp la foto del comprobante de la transferencia.</p>
+    <div id="efBox"><label for="efectivo">¿Con cuánto pagarás? (RD$)</label><input id="efectivo" type="number" min="0" max="1000000" step="1" inputmode="numeric"></div>
+    <div id="trNota" hidden>
+      <p class="titular">Transfiere a nombre de<br><strong id="titular"></strong></p>
+      <div class="bancos" id="bancos" role="group" aria-label="Elige tu banco para copiar la cuenta"></div>
+      <span class="ayuda">Toca tu banco para copiar el número de cuenta.</span>
+      <p id="copiaMsg" role="status"></p>
+      <p>Después de enviar el pedido, adjunta en WhatsApp la foto del comprobante.</p>
+    </div>
     <p><button type="submit">Enviar pedido por WhatsApp</button></p>
   </form>
   <p id="msg" role="status"></p>
@@ -200,6 +224,15 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
 <script>
 /* ===== 1. EDITA AQUÍ: WhatsApp del negocio (código de país + número, sin signos) ===== */
 const WHATSAPP = "18092697307";
+
+/* ===== Cuentas para transferencia (el cliente toca el banco y se copia la cuenta) ===== */
+const TITULAR = "Johandro Medina Salcié";
+const BANCOS = [
+  { id: "popular",     nombre: "Banco Popular", cuenta: "856177001",  logo: "bancos/popular.png" },
+  { id: "banreservas", nombre: "Banreservas",   cuenta: "9607214729", logo: "bancos/banreservas.png" },
+  { id: "qik",         nombre: "Qik",           cuenta: "1004825485", logo: "bancos/qik.png" }
+];
+let bancoSel = null;
 
 /* ===== 2. EDITA AQUÍ: catálogo. Cada producto: [icono (nombre de ícono Tabler), nombre, precio, oferta (1 o 0), foto opcional "fotos/x.jpg"]. El precio puede ser un número, T(pequeño,mediano,grande), TF(pequeña,mediana,grande) o L(carta,legal) ===== */
 const T  = (a, b, c) => [["Pequeño", a], ["Mediano", b], ["Grande", c]];
@@ -229,6 +262,13 @@ CATALOGO.forEach(c => c.items.forEach(([icono, nombre, precio, oferta, img]) =>
   PRODUCTOS.push({id:++n, cat:c.cat, color:c.color, icono, nombre, vars:Array.isArray(precio) ? precio : [["", precio]], oferta:!!oferta, img:img || ""})));
 const CATEGORIAS = ["Todos", ...CATALOGO.map(c => c.cat), "Ofertas"];
 const carro = {};
+try {
+  const g = JSON.parse(localStorage.getItem("dchico-carro") || "{}");
+  for (const [k, q] of Object.entries(g)) {
+    const [pid, vi] = k.split(":"), p = PRODUCTOS.find(x => x.id == pid);
+    if (p && p.vars[vi] && Number.isInteger(q) && q > 0 && q < 100) carro[k] = q;
+  }
+} catch {}
 let filtro = "Todos";
 const $ = id => document.getElementById(id);
 const dinero = v => "RD$ " + v.toLocaleString("es-DO");
@@ -271,11 +311,13 @@ function pintarCarro(){
   }).join("") : "<p>Tu carrito está vacío. Agrega productos del catálogo.</p>";
   $("total").textContent = dinero(total);
   $("cuenta").textContent = cuenta;
+  $("pedido").hidden = !ids.length;
 }
 function cambiar(id, d){
-  carro[id] = (carro[id] || 0) + d;
+  carro[id] = Math.min(99, (carro[id] || 0) + d);
   if (carro[id] <= 0) delete carro[id];
   pintarCarro();
+  try { localStorage.setItem("dchico-carro", JSON.stringify(carro)); } catch {}
 }
 
 $("filtros").addEventListener("click", e => {
@@ -292,9 +334,18 @@ $("items").addEventListener("click", e => {
   if (m) cambiar(m.dataset.mas, 1);
   if (q) cambiar(q.dataset.menos, -1);
 });
-$("abrirCarro").addEventListener("click", () => { $("cart").classList.add("open"); $("cerrarCarro").focus(); });
-$("cerrarCarro").addEventListener("click", () => $("cart").classList.remove("open"));
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("cart").classList.remove("open"); });
+let opener = null;
+function carro_(abrir){
+  $("cart").classList.toggle("open", abrir);
+  $("fondo").hidden = !abrir;
+  $("app").inert = abrir;
+  if (abrir){ opener = document.activeElement; $("cerrarCarro").focus(); }
+  else if (opener) opener.focus();
+}
+$("abrirCarro").addEventListener("click", () => carro_(true));
+$("cerrarCarro").addEventListener("click", () => carro_(false));
+$("fondo").addEventListener("click", () => carro_(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("cart").classList.contains("open")) carro_(false); });
 
 $("pedido").addEventListener("submit", e => {
   e.preventDefault();
@@ -310,7 +361,7 @@ $("pedido").addEventListener("submit", e => {
   const efectivo = $("pago").value === "Efectivo";
   let pagaCon = 0;
   if (dom && !$("dir").value.trim()){ $("msg").textContent = "Escribe la dirección de entrega."; return; }
-  if (efectivo){
+  if (dom && efectivo){
     pagaCon = Number($("efectivo").value);
     if (!pagaCon || pagaCon < total){ $("msg").textContent = "Indica con cuánto pagarás en efectivo (debe cubrir el total)."; return; }
   }
@@ -319,8 +370,9 @@ $("pedido").addEventListener("submit", e => {
     `Nombre: ${$("nombre").value.trim()}`, `Teléfono: ${$("tel").value.trim()}`,
     `Entrega: ${$("entrega").value}` + (dom ? ` (${$("dir").value.trim()})` : ""),
     `Pago: ${$("pago").value}`,
-    efectivo ? `Pagaré con ${dinero(pagaCon)}. Devuelta a llevar: ${dinero(pagaCon - total)}`
-             : "Pagaré por transferencia y adjunto aquí la foto del comprobante."
+    !efectivo ? "Pagaré por transferencia" + (bancoSel ? ` (${bancoSel})` : "") + " y adjunto aquí la foto del comprobante."
+      : dom ? `Pagaré con ${dinero(pagaCon)}. Devuelta a llevar: ${dinero(pagaCon - total)}`
+      : "Pagaré en efectivo en la tienda."
   ].join("\n");
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
   const a = document.createElement("a");
@@ -330,10 +382,16 @@ $("pedido").addEventListener("submit", e => {
   $("resumen").value = texto;
   $("alt").hidden = false;
   window.location.href = url;
+  Object.keys(carro).forEach(k => delete carro[k]);
+  try { localStorage.removeItem("dchico-carro"); } catch {}
+  $("pedido").reset(); formaPago(); pintarCarro();
+  bancoSel = null; $("copiaMsg").textContent = "";
+  document.querySelectorAll(".banco").forEach(b => b.setAttribute("aria-pressed", "false"));
 });
 
 function ruta(){
   const h = location.hash.slice(1);
+  if (h === "principal"){ $("principal").scrollIntoView(); return; }
   const enCatalogo = h === "catalogo";
   $("vista-inicio").hidden = enCatalogo;
   $("vista-catalogo").hidden = !enCatalogo;
@@ -342,15 +400,38 @@ function ruta(){
 }
 window.addEventListener("hashchange", ruta);
 function formaPago(){
-  $("dirBox").hidden = $("entrega").value !== "Entrega a domicilio";
-  const ef = $("pago").value === "Efectivo";
-  $("efBox").hidden = !ef; $("trNota").hidden = ef;
+  const ef = $("pago").value === "Efectivo", dom = $("entrega").value === "Entrega a domicilio";
+  $("dirBox").hidden = !dom;
+  $("efBox").hidden = !(ef && dom); $("trNota").hidden = ef;
 }
 $("entrega").addEventListener("change", formaPago);
 $("pago").addEventListener("change", formaPago);
 formaPago();
 document.querySelectorAll("[data-ic]").forEach(e => e.innerHTML = svg(e.dataset.ic));
 pintarFiltros(); pintarProductos(); pintarCarro(); ruta();
+
+/* ===== Botones de banco: copian el número de cuenta al portapapeles ===== */
+async function copiar(texto){
+  try { await navigator.clipboard.writeText(texto); return true; } catch {}
+  const t = document.createElement("textarea");
+  t.value = texto; t.setAttribute("readonly", ""); t.className = "oculto";
+  document.body.appendChild(t); t.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch {}
+  t.remove(); return ok;
+}
+$("titular").textContent = TITULAR;
+$("bancos").innerHTML = BANCOS.map(b =>
+  `<button type="button" class="banco" data-banco="${b.id}" aria-pressed="false" aria-label="Copiar cuenta de ${esc(b.nombre)}">
+     <img src="${b.logo}" alt="" width="48" height="48"><span>${esc(b.nombre)}</span></button>`).join("");
+$("bancos").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-banco]"); if (!btn) return;
+  const b = BANCOS.find(x => x.id === btn.dataset.banco);
+  bancoSel = b.nombre;
+  document.querySelectorAll(".banco").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+  $("copiaMsg").textContent = (await copiar(b.cuenta))
+    ? `✓ Cuenta de ${b.nombre} copiada`
+    : `No se pudo copiar. Cuenta de ${b.nombre}: ${b.cuenta}`;
+});
 </script>
 </body>
 </html>
