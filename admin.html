@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#4A2C24">
+<title>Panel administrativo · D’ Chico</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23D8875E%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2210%22%20width%3D%2236%22%20height%3D%2244%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%234A2C24%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M27%2022h7a10%2010%200%200%201%200%2020h-7z%22%20fill%3D%22none%22%20stroke%3D%22%234A2C24%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20fill%3D%22%234A2C24%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2220%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2244%22%20r%3D%223.5%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#FBF5EE;--surface:#FFFDF9;--head:#4A2C24;--onhead:#FBF5EE;--ink:#4A2C24;--edge:#6B4A3F;--bord:#D8C3B2;--shade:#E6D5C6;--btn:#B4532F;--onbtn:#FFF8F0;--mark:#F0D5A8;--onmark:#4A2C24;--acc:#E9C4A8;--text:#33201B;--muted:#6F5A52;--line:#E6D8CB;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241714;--surface:#2F201B;--head:#1A100D;--ink:#F0CDB8;--edge:#A9806E;--bord:#4F3A31;--shade:#150C09;--btn:#D98A63;--onbtn:#2A1410;--mark:#E6C58F;--onmark:#2A1410;--text:#F6EDE4;--muted:#D2BBAE;--line:#4A3730;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241714;--surface:#2F201B;--head:#1A100D;--ink:#F0CDB8;--edge:#A9806E;--bord:#4F3A31;--shade:#150C09;--btn:#D98A63;--onbtn:#2A1410;--mark:#E6C58F;--onmark:#2A1410;--text:#F6EDE4;--muted:#D2BBAE;--line:#4A3730;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Nunito","Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg)}
+h1,h2,h3,.brand{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;font-weight:600;line-height:1.15}
+h2{margin:0 0 .6rem;color:var(--ink)}
+h3{margin:1.2rem 0 .2rem;color:var(--ink)}
+a{color:var(--ink);font-weight:700}
+[hidden]{display:none!important}
+.ic{width:1.4em;height:1.4em;flex:none}
+button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--edge);background:var(--btn);color:var(--onbtn);border-radius:10px;padding:.5rem 1rem;box-shadow:3px 3px 0 var(--shade)}
+button.sec{background:var(--surface);color:var(--ink)}
+button.peligro{box-shadow:none;padding:.2rem .6rem}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+label{display:block;margin-top:.7rem;font-weight:800}
+input,select{width:100%;font:inherit;padding:.5rem;border:2px solid var(--edge);border-radius:8px;background:var(--bg);color:var(--text)}
+input[type=checkbox]{width:auto}
+.chk{display:flex;gap:.5rem;align-items:center;font-weight:600}
+.card{background:var(--surface);border:2px solid var(--bord);border-radius:14px;padding:1.1rem;box-shadow:3px 3px 0 var(--shade)}
+.login{min-height:100vh;display:grid;place-items:center;padding:1rem}
+.login .card{max-width:440px;width:100%}
+.login .logo{width:64px;height:64px}
+.login h1{margin:.4rem 0 0;color:var(--ink)}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.side{background:var(--head);color:var(--onhead);padding:1rem;display:flex;flex-direction:column;gap:.2rem;position:sticky;top:0;height:100vh;overflow:auto}
+.side .marca{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem;padding:.5rem 0 1rem;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:.6rem}
+.side .logo{width:72px;height:72px}
+.side small{display:block;color:var(--acc);font-weight:800;letter-spacing:.08em;font-size:.72rem}
+.grupo{margin:.8rem 0 .2rem;font-size:.75rem;font-weight:800;letter-spacing:.1em;opacity:.75}
+.side button{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:transparent;color:var(--onhead);border:0;box-shadow:none;padding:.65rem .8rem;border-radius:10px}
+.side button[aria-current="page"]{background:var(--btn);color:var(--onbtn)}
+.side .abajo{margin-top:auto}
+.contenido{padding:1.2rem;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:1.6rem;color:var(--ink)}
+.quien{text-align:right}
+.hero{background:var(--head);color:var(--onhead);border-radius:16px;padding:1.5rem;margin:1rem 0}
+.hero h2{margin:.2rem 0;font-size:2rem;color:var(--onhead)}
+.hero small{color:var(--acc);font-weight:800;letter-spacing:.1em}
+.hero p{margin:.2rem 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1rem}
+.stat .ico{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--btn) 18%,var(--surface));color:var(--ink);margin-bottom:.4rem}
+.stat b{display:block;font:700 2rem "Fredoka",sans-serif;color:var(--ink)}
+.dos{display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:1rem;align-items:start;margin-top:1rem}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.fila .nom{min-width:0}
+.fila small{display:block;color:var(--muted)}
+.sw{width:18px;height:18px;border-radius:6px;display:inline-block;border:2px solid var(--bord);vertical-align:middle}
+.prev{width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--bord);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:.4rem}
+.prev .ic{width:30px;height:30px}
+.precios{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+#estado{font-weight:800;margin:.8rem 0;min-height:1.5em}
+.err{color:var(--btn);font-weight:800}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.side .marca{flex-direction:row;border:0;padding:0;margin:0}.side .logo{width:44px;height:44px}.grupo,.side small{display:none}.side .abajo{margin:0 0 0 auto;display:flex}.side button{width:auto}.dos{grid-template-columns:1fr}.precios{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#D8875E"/><rect x="15" y="10" width="36" height="44" rx="6" fill="#fff" stroke="#4A2C24" stroke-width="4"/><path d="M27 22h7a10 10 0 0 1 0 20h-7z" fill="none" stroke="#4A2C24" stroke-width="5" stroke-linejoin="round"/><g fill="#4A2C24"><circle cx="15" cy="20" r="3.5"/><circle cx="15" cy="32" r="3.5"/><circle cx="15" cy="44" r="3.5"/></g></symbol></svg>
+
+<div class="login" id="vistaLogin">
+  <div class="card">
+    <svg class="logo" role="img" aria-label="Logo de D’ Chico"><use href="#logo"/></svg>
+    <h1>Panel administrativo</h1>
+    <p>D’ Chico Internet y Papelería</p>
+    <form id="formLogin">
+      <label for="token">Token de acceso de GitHub</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <label class="chk"><input type="checkbox" id="mantener"> Mantener sesión en este dispositivo</label>
+      <p><button type="submit">Entrar</button></p>
+    </form>
+    <p id="errLogin" class="err" role="alert"></p>
+    <details>
+      <summary>¿Cómo obtengo mi token?</summary>
+      <ol>
+        <li>En GitHub: tu foto → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+        <li>Repository access: Only select repositories → dchico-papeleria.</li>
+        <li>Permissions → Repository permissions → Contents: Read and write.</li>
+        <li>Elige un vencimiento (por ejemplo 90 días), genera el token y cópialo (empieza con github_pat_).</li>
+      </ol>
+      <p>El token solo se guarda en este navegador. Solo la cuenta dueña de la tienda puede publicar cambios.</p>
+    </details>
+    <p><a href="index.html">← Volver a la tienda</a></p>
+  </div>
+</div>
+
+<div class="layout" id="vistaPanel" hidden>
+  <aside class="side">
+    <div class="marca"><svg class="logo" role="img" aria-label="Logo de D’ Chico"><use href="#logo"/></svg><div><strong class="brand">Panel administrativo</strong><small>ADMINISTRACIÓN</small></div></div>
+    <div class="grupo">PRINCIPAL</div>
+    <button type="button" data-ir="dash" aria-current="page"><span data-ic2="dash"></span>Dashboard</button>
+    <div class="grupo">GESTIÓN DE INVENTARIO</div>
+    <button type="button" data-ir="cats"><span data-ic="folder"></span>Categorías</button>
+    <button type="button" data-ir="prods"><span data-ic="box"></span>Productos</button>
+    <div class="abajo">
+      <button type="button" id="verTienda"><span data-ic="world"></span>Ver tienda</button>
+      <button type="button" id="salir"><span data-ic2="logout"></span>Cerrar sesión</button>
+    </div>
+  </aside>
+  <div class="contenido">
+    <div class="top">
+      <div><h1 id="titulo">Dashboard</h1><span>D’ Chico Internet y Papelería</span></div>
+      <div class="quien"><strong id="quien"></strong><br><span>Administrador</span></div>
+    </div>
+    <p id="estado" role="status"></p>
+
+    <section id="v-dash">
+      <div class="hero"><small>RESUMEN DEL NEGOCIO</small><h2>Panel administrativo</h2><p id="bienvenido"></p><p id="fecha"></p></div>
+      <div class="stats">
+        <div class="card stat"><div class="ico" data-ic="box"></div>Total de productos<b id="stProd">0</b></div>
+        <div class="card stat"><div class="ico" data-ic="folder"></div>Categorías<b id="stCat">0</b></div>
+        <div class="card stat"><div class="ico" data-ic="color-swatch"></div>Productos en oferta<b id="stOf">0</b></div>
+        <div class="card stat"><div class="ico" data-ic="ruler-2"></div>Con tamaños o tipos de papel<b id="stVar">0</b></div>
+        <div class="card stat"><div class="ico" data-ic="photo-edit"></div>Con foto<b id="stFoto">0</b></div>
+      </div>
+      <p><button type="button" data-ir="prods">Agregar un producto</button></p>
+    </section>
+
+    <section id="v-cats" hidden>
+      <div class="dos">
+        <div class="card">
+          <h2>Nueva categoría</h2>
+          <form id="formCat">
+            <label for="cNom">Nombre</label><input id="cNom" maxlength="40" required>
+            <label for="cIc">Ícono</label><select id="cIc"></select><div class="prev" id="cPrev"></div>
+            <label for="cColor">Color</label><select id="cColor"></select>
+            <p><button type="submit">Agregar y publicar</button></p>
+          </form>
+        </div>
+        <div class="card"><h2>Categorías</h2><div id="listaCats"></div></div>
+      </div>
+    </section>
+
+    <section id="v-prods" hidden>
+      <div class="dos">
+        <div class="card">
+          <h2>Agregar producto</h2>
+          <form id="formProd">
+            <label for="pCat">Categoría</label><select id="pCat"></select>
+            <label for="pNom">Nombre del producto</label><input id="pNom" maxlength="60" required>
+            <label for="pIc">Ícono</label><select id="pIc"></select><div class="prev" id="pPrev"></div>
+            <label for="pTipo">Tipo de precio</label>
+            <select id="pTipo"><option value="u">Precio único</option><option value="m">Pequeño / Mediano / Grande</option><option value="f">Pequeña / Mediana / Grande</option><option value="l">Carta / Legal</option></select>
+            <div class="precios">
+              <div id="c1"><label id="l1" for="p1">Precio (RD$)</label><input id="p1" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
+              <div id="c2" hidden><label id="l2" for="p2"></label><input id="p2" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
+              <div id="c3" hidden><label id="l3" for="p3"></label><input id="p3" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
+            </div>
+            <label class="chk"><input type="checkbox" id="pOf"> En oferta</label>
+            <label for="pFoto">Foto (opcional)</label><input id="pFoto" type="file" accept="image/*">
+            <p><button type="submit">Agregar y publicar</button></p>
+          </form>
+        </div>
+        <div class="card"><h2>Productos</h2><div id="listaProds"></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ===== Configuración: cuenta y repositorio de la tienda ===== */
+const OWNER = "JohandroM", REPO = "dchico-papeleria", BRANCH = "main", ARCHIVO = "productos.js";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const COLORES = [["Terracota","#E2A07F"],["Rosa","#E4B1B6"],["Salvia","#A9BFA0"],["Azul","#A7BCD6"],["Mostaza","#E3C16F"]];
+const EXTRA = {
+  dash: '<path d="M5 4h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /> <path d="M5 16h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" /> <path d="M15 12h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1" /> <path d="M15 4h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1" />',
+  logout: '<path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /> <path d="M9 12h12l-3 -3" /> <path d="M18 15l3 -3" />'
+};
+const TITULOS = {dash: "Dashboard", cats: "Categorías", prods: "Productos"};
+let token = "", datos = [], sha = "", IC = {}, ocupado = false;
+const $ = id => document.getElementById(id);
+const J = JSON.stringify;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dinero = v => "RD$ " + Number(v).toLocaleString("es-DO");
+const precioTxt = p => Array.isArray(p) ? p.map(x => x[0] + " " + dinero(x[1])).join(" · ") : dinero(p);
+const svg = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || EXTRA[n] || ""}</svg>`;
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const b64enc = s => { let r = ""; new TextEncoder().encode(s).forEach(x => r += String.fromCharCode(x)); return btoa(r); };
+const cab = () => ({Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"});
+const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "producto";
+
+async function gh(url, opt){
+  const r = await fetch(url, opt); let j = {};
+  try { j = await r.json(); } catch {}
+  if (!r.ok){ const e = new Error(j.message || ("Error " + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+async function cargarIconos(){
+  try {
+    const t = await (await fetch("index.html", {cache: "no-cache"})).text();
+    const m = t.match(/const IC = (\{.*?\});\n/s);
+    if (m) IC = JSON.parse(m[1]);
+  } catch {}
+}
+async function cargar(){
+  const j = await gh(API + ARCHIVO + "?ref=" + BRANCH + "&t=" + Date.now(), {headers: cab()});
+  sha = j.sha;
+  const t = b64dec(j.content);
+  datos = JSON.parse(t.slice(t.indexOf("[", t.indexOf("CATALOGO")), t.lastIndexOf("]") + 1));
+}
+const serializar = () =>
+  "/* Catálogo de la tienda. Lo edita el panel admin.html (también puedes editarlo a mano). */\nvar CATALOGO = [\n" +
+  datos.map(c => ' {"cat":' + J(c.cat) + ',"icono":' + J(c.icono) + ',"color":' + J(c.color) + ',"items":' +
+    (c.items.length ? "[\n" + c.items.map(i => "  " + J(i)).join(",\n") + "\n ]}" : "[]}")).join(",\n") + "\n];\n";
+async function guardar(msg){
+  const j = await gh(API + ARCHIVO, {method: "PUT", headers: {...cab(), "Content-Type": "application/json"},
+    body: J({message: msg, content: b64enc(serializar()), sha, branch: BRANCH})});
+  sha = j.content.sha;
+}
+function fotoABase64(file){
+  return new Promise((ok, mal) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 600 / img.width), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      ok(c.toDataURL("image/jpeg", .8).split(",")[1]);
+    };
+    img.onerror = () => mal(new Error("No se pudo leer la imagen"));
+    img.src = u;
+  });
+}
+async function subirFoto(file, nombre){
+  const ruta = "fotos/" + slug(nombre) + "-" + Date.now() + ".jpg";
+  await gh(API + ruta, {method: "PUT", headers: {...cab(), "Content-Type": "application/json"},
+    body: J({message: "Foto: " + nombre, content: await fotoABase64(file), branch: BRANCH})});
+  return ruta;
+}
+
+function aviso(txt, error){ $("estado").className = error ? "err" : ""; $("estado").textContent = txt; }
+async function operar(fn, okMsg){
+  if (ocupado) return false;
+  ocupado = true; document.querySelectorAll("button").forEach(b => b.disabled = true);
+  aviso("Publicando…");
+  try { await fn(); aviso(okMsg + " La tienda lo mostrará en 1 a 10 minutos."); return true; }
+  catch (e) {
+    aviso((e.status === 409 || e.status === 422)
+      ? "El catálogo cambió en otro lugar. Se recargó; vuelve a intentarlo."
+      : "No se pudo publicar: " + e.message, true);
+    try { await cargar(); } catch {}
+    return false;
+  } finally { ocupado = false; document.querySelectorAll("button").forEach(b => b.disabled = false); pintar(); }
+}
+
+function pintarIconos(){
+  document.querySelectorAll("[data-ic],[data-ic2]").forEach(e => e.innerHTML = svg(e.dataset.ic || e.dataset.ic2));
+  const nombres = Object.keys(IC).sort(); if (!nombres.length) nombres.push("box");
+  const op = nombres.map(n => `<option>${esc(n)}</option>`).join("");
+  ["pIc", "cIc"].forEach(id => { const v = $(id).value; $(id).innerHTML = op; if (v && nombres.includes(v)) $(id).value = v; });
+  $("cColor").innerHTML = COLORES.map(c => `<option value="${c[1]}">${c[0]}</option>`).join("");
+  prevIc("pIc", "pPrev"); prevIc("cIc", "cPrev");
+}
+const prevIc = (s, p) => { $(p).innerHTML = svg($(s).value); };
+function tipoPrecio(){
+  const t = $("pTipo").value;
+  const L = t === "u" ? ["Precio (RD$)"] : t === "l" ? ["Carta (RD$)", "Legal (RD$)"]
+    : t === "m" ? ["Pequeño (RD$)", "Mediano (RD$)", "Grande (RD$)"] : ["Pequeña (RD$)", "Mediana (RD$)", "Grande (RD$)"];
+  [1, 2, 3].forEach(n => { $("c" + n).hidden = n > L.length; if (n <= L.length) $("l" + n).textContent = L[n - 1]; });
+}
+function pintar(){
+  const todos = datos.flatMap(c => c.items);
+  $("stProd").textContent = todos.length; $("stCat").textContent = datos.length;
+  $("stOf").textContent = todos.filter(i => i[3]).length;
+  $("stVar").textContent = todos.filter(i => Array.isArray(i[2])).length;
+  $("stFoto").textContent = todos.filter(i => i[4]).length;
+  const prev = $("pCat").value;
+  $("pCat").innerHTML = datos.map((c, i) => `<option value="${i}">${esc(c.cat)}</option>`).join("");
+  if (prev && datos[prev]) $("pCat").value = prev;
+  $("listaCats").innerHTML = datos.map((c, i) => `<div class="fila"><span class="nom"><span class="sw" style="background:${esc(c.color)}"></span> ${esc(c.cat)}<small>${c.items.length} productos</small></span>${c.items.length ? "" : `<button type="button" class="sec peligro" data-delcat="${i}">Eliminar</button>`}</div>`).join("");
+  $("listaProds").innerHTML = datos.map((c, ci) => `<h3>${esc(c.cat)}</h3>` + (c.items.length ? c.items.map((it, ii) =>
+    `<div class="fila"><span class="nom">${esc(it[1])}<small>${esc(precioTxt(it[2]))}${it[3] ? " · En oferta" : ""}${it[4] ? " · Con foto" : ""}</small></span><button type="button" class="sec peligro" data-del="${ci}:${ii}" aria-label="Eliminar ${esc(it[1])}">Eliminar</button></div>`).join("") : "<small>Sin productos</small>")).join("");
+}
+function ir(v){
+  ["dash", "cats", "prods"].forEach(k => { $("v-" + k).hidden = k !== v; });
+  document.querySelectorAll("[data-ir]").forEach(b => { if (b.closest(".side")) { if (b.dataset.ir === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); } });
+  $("titulo").textContent = TITULOS[v]; aviso(""); window.scrollTo(0, 0);
+}
+function leerPrecio(){
+  const t = $("pTipo").value, n = t === "u" ? 1 : t === "l" ? 2 : 3;
+  const v = [$("p1"), $("p2"), $("p3")].slice(0, n).map(i => Math.round(Number(i.value) * 100) / 100);
+  if (v.some(x => !(x > 0) || x > 1000000)) throw new Error("Escribe todos los precios (mayores que 0).");
+  for (let i = 1; i < v.length; i++) if (v[i] < v[i - 1]) throw new Error("Los precios deben ir de menor a mayor.");
+  const nom = t === "m" ? ["Pequeño", "Mediano", "Grande"] : t === "f" ? ["Pequeña", "Mediana", "Grande"] : ["Carta", "Legal"];
+  return t === "u" ? v[0] : nom.map((x, i) => [x, v[i]]);
+}
+
+async function entrar(t, recordar, silencioso){
+  token = t.trim();
+  try {
+    const u = await gh("https://api.github.com/user", {headers: cab()});
+    if (String(u.login).toLowerCase() !== OWNER.toLowerCase()) throw new Error("Esta cuenta no es la administradora de la tienda.");
+    let repo;
+    try { repo = await gh("https://api.github.com/repos/" + OWNER + "/" + REPO, {headers: cab()}); }
+    catch (e) { throw new Error(e.status === 404 ? "El token no tiene acceso al repositorio " + REPO + "." : e.message); }
+    if (repo.permissions && repo.permissions.push === false) throw new Error("El token solo puede leer. Necesita el permiso Contents: Read and write.");
+    await cargar();
+    try { (recordar ? localStorage : sessionStorage).setItem("dchico-token", token); } catch {}
+    $("quien").textContent = u.login; $("bienvenido").textContent = "Bienvenido, " + u.login;
+    $("fecha").textContent = new Date().toLocaleDateString("es-DO", {weekday: "long", year: "numeric", month: "long", day: "numeric"});
+    $("vistaLogin").hidden = true; $("vistaPanel").hidden = false;
+    pintarIconos(); tipoPrecio(); pintar(); ir("dash");
+  } catch (e) {
+    token = "";
+    try { sessionStorage.removeItem("dchico-token"); localStorage.removeItem("dchico-token"); } catch {}
+    if (!silencioso) $("errLogin").textContent = e.status === 401 ? "Token inválido o vencido." : e.message;
+  }
+}
+
+$("formLogin").addEventListener("submit", async e => {
+  e.preventDefault(); $("errLogin").textContent = "";
+  await entrar($("token").value, $("mantener").checked, false); $("token").value = "";
+});
+$("salir").addEventListener("click", () => {
+  try { sessionStorage.removeItem("dchico-token"); localStorage.removeItem("dchico-token"); } catch {}
+  token = ""; location.reload();
+});
+$("verTienda").addEventListener("click", () => { location.href = "index.html"; });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ir]"); if (b) { ir(b.dataset.ir); return; }
+  const dp = e.target.closest("[data-del]"), dc = e.target.closest("[data-delcat]");
+  if (dp){
+    const [ci, ii] = dp.dataset.del.split(":").map(Number), it = datos[ci] && datos[ci].items[ii];
+    if (it && confirm("¿Eliminar “" + it[1] + "” de la tienda?"))
+      operar(async () => { datos[ci].items.splice(ii, 1); await guardar("Eliminar producto: " + it[1]); }, "Producto eliminado.");
+  }
+  if (dc){
+    const ci = Number(dc.dataset.delcat), c = datos[ci];
+    if (c && !c.items.length && confirm("¿Eliminar la categoría “" + c.cat + "”?"))
+      operar(async () => { datos.splice(ci, 1); await guardar("Eliminar categoría: " + c.cat); }, "Categoría eliminada.");
+  }
+});
+$("pTipo").addEventListener("change", tipoPrecio);
+$("pIc").addEventListener("change", () => prevIc("pIc", "pPrev"));
+$("cIc").addEventListener("change", () => prevIc("cIc", "cPrev"));
+
+$("formCat").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nombre = $("cNom").value.trim();
+  if (!nombre) return aviso("Escribe el nombre de la categoría.", true);
+  if (datos.some(c => c.cat.toLowerCase() === nombre.toLowerCase())) return aviso("Esa categoría ya existe.", true);
+  const ok = await operar(async () => {
+    datos.push({cat: nombre, icono: $("cIc").value, color: $("cColor").value, items: []});
+    await guardar("Agregar categoría: " + nombre);
+  }, "Categoría agregada.");
+  if (ok) $("formCat").reset();
+});
+$("formProd").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nombre = $("pNom").value.trim(), cat = datos[Number($("pCat").value)];
+  let precio;
+  try {
+    if (!cat) throw new Error("Elige una categoría.");
+    if (!nombre) throw new Error("Escribe el nombre del producto.");
+    if (cat.items.some(i => i[1].toLowerCase() === nombre.toLowerCase())) throw new Error("Ese producto ya existe en la categoría.");
+    precio = leerPrecio();
+  } catch (er) { return aviso(er.message, true); }
+  const file = $("pFoto").files[0];
+  const ok = await operar(async () => {
+    const item = [$("pIc").value, nombre, precio, $("pOf").checked ? 1 : 0];
+    if (file){
+      if (file.size > 15e6) throw new Error("La foto pesa más de 15 MB.");
+      item.push(await subirFoto(file, nombre));
+    }
+    cat.items.push(item);
+    await guardar("Agregar producto: " + nombre);
+  }, "Producto agregado.");
+  if (ok){ $("formProd").reset(); tipoPrecio(); prevIc("pIc", "pPrev"); }
+});
+
+cargarIconos().then(() => {
+  const t = sessionStorage.getItem("dchico-token") || localStorage.getItem("dchico-token");
+  if (t) entrar(t, !!localStorage.getItem("dchico-token"), true);
+});
+</script>
+</body>
+</html>
