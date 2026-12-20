@@ -103,6 +103,16 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
 #copiaMsg{font-weight:800;color:var(--ink);min-height:1.5em;margin:.4rem 0}
 .oculto{position:fixed;opacity:0;pointer-events:none}
 .chk{display:flex;align-items:center;gap:.5rem;font-weight:600}.chk input{width:auto}
+header{view-transition-name:cabecera}
+#tienda h2{view-transition-name:cat-titulo;text-align:center;font-size:clamp(2rem,6vw,3.2rem);margin:.4rem 0 1.4rem}
+::view-transition-old(root){animation:vt-fuera .25s ease both}
+::view-transition-new(root){animation:vt-dentro .55s .12s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(cat-titulo){animation-duration:.7s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes vt-fuera{to{opacity:0}}
+@keyframes vt-dentro{from{opacity:0;transform:translateY(28px)}}
+@supports not (view-transition-name:none){#vista-catalogo:not([hidden]) .wrap{animation:vt-dentro .5s ease both}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.admin-enlace{margin:2.5rem 0 0;padding-top:1.2rem;border-top:2px dashed var(--bord);text-align:center}
 @media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(6,1fr);gap:.4rem}nav{margin-left:0}}
 @media (prefers-reduced-motion:reduce){#cart{transition:none}html{scroll-behavior:auto}}
 
@@ -131,7 +141,7 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
       <svg class="logo" role="img" aria-label="Logo de D’ Chico"><use href="#logo"/></svg>
       <h1>Todo para tu clase, <mark>a un clic.</mark></h1>
       <p>Útiles escolares, material de oficina, impresiones y servicios de internet en San Juan de la Maguana. Elige en línea y retira en tienda o pide entrega.</p>
-      <div class="btns"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn sec" href="#como">Cómo pedir</a></div>
+      <div class="btns"><a class="btn" href="#catalogo"><span class="vt">Ver catálogo</span></a><a class="btn sec" href="#como">Cómo pedir</a></div>
     </div>
     <div class="tiles" aria-hidden="true">
       <div class="tile" data-ic="notebook"></div><div class="tile" data-ic="pencil"></div><div class="tile" data-ic="ruler"></div>
@@ -178,6 +188,7 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
     <h2>Catálogo</h2>
     <div class="chips" id="filtros" role="group" aria-label="Categorías"></div>
     <div id="lista"></div>
+    <p class="admin-enlace"><a class="btn sec" href="admin.html">Añadir artículos (administrador)</a></p>
   </div>
 </section>
 </div>
@@ -199,7 +210,7 @@ input,select,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var
   <p><strong>Total: <span id="total">RD$ 0</span></strong></p>
   <form id="pedido" autocomplete="on">
     <label for="nombre">Nombre</label><input id="nombre" name="name" autocomplete="name" maxlength="60" required>
-    <label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9+\(\)\- ]{7,20}" title="Solo números, por ejemplo 809-555-0000" required>
+    <label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="12" placeholder="Solo números" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="10 números, por ejemplo 8095550000 (los guiones se ponen solos)" required>
     <label for="entrega">Entrega</label>
     <select id="entrega"><option>Retiro en tienda</option><option>Entrega a domicilio</option></select>
     <div id="dirBox" hidden><label for="dir">Dirección de entrega</label><span class="ayuda" id="dirAyuda">Calle, número, sector o ciudad</span><input id="dir" autocomplete="street-address" maxlength="120" aria-describedby="dirAyuda"></div>
@@ -389,6 +400,30 @@ function ruta(){
   const t = h && !enCatalogo ? document.getElementById(h) : null;
   if (t) t.scrollIntoView(); else window.scrollTo(0, 0);
 }
+function formatoTel(v){
+  const d = String(v).replace(/\D/g, "").slice(0, 10);
+  return d.length > 6 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
+}
+function ponerTel(){
+  const el = $("tel"), antes = el.value.slice(0, el.selectionStart ?? el.value.length).replace(/\D/g, "").length;
+  el.value = formatoTel(el.value);
+  let n = 0, i = 0;
+  for (; i < el.value.length && n < antes; i++) if (/\d/.test(el.value[i])) n++;
+  try { el.setSelectionRange(i, i); } catch {}
+}
+$("tel").addEventListener("input", ponerTel);
+$("tel").addEventListener("change", ponerTel);
+
+/* "Ver catálogo" viaja hasta el título del catálogo (Chrome y Edge); en otros navegadores solo se desvanece */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href="#catalogo"]');
+  if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  if (location.hash === "#catalogo" || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  e.preventDefault();
+  const t = a.querySelector(".vt") || a;
+  t.style.viewTransitionName = "cat-titulo";
+  document.startViewTransition(() => { t.style.viewTransitionName = ""; location.hash = "catalogo"; ruta(); });
+});
 window.addEventListener("hashchange", ruta);
 const PERFIL = "dchico-perfil";
 function setSel(id, v){ if ([...$(id).options].some(o => o.value === v)) $(id).value = v; }
@@ -402,7 +437,7 @@ function guardarPerfil(){
 function cargarPerfil(){
   try {
     const p = JSON.parse(localStorage.getItem(PERFIL) || "null"); if (!p) return;
-    $("nombre").value = p.nombre || ""; $("tel").value = p.tel || ""; $("dir").value = p.dir || "";
+    $("nombre").value = p.nombre || ""; $("tel").value = formatoTel(p.tel || ""); $("dir").value = p.dir || "";
     setSel("entrega", p.entrega); setSel("pago", p.pago);
   } catch {}
 }
