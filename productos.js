@@ -54,7 +54,8 @@ var CATALOGO = [
   ["headphones","Audífonos",300,0],
   ["mouse","Mouse USB",350,0],
   ["plug-connected","Cable de carga USB-C",250,1],
-  ["battery","Pilas AA (par)",60,0]
+  ["battery","Pilas AA (par)",60,0],
+  ["usb","USD 256",5000,0,"fotos/usd-256-1797739827395.jpg"]
  ]},
  {"cat":"Impresiones y copias","icono":"printer","color":"#A7BCD6","items":[
   ["printer","Impresión blanco y negro (página)",[["Carta",5],["Legal",7]],0],
