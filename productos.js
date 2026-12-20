@@ -69,6 +69,5 @@ var CATALOGO = [
   ["keyboard","Digitación de documento (página)",50,0],
   ["scan","Escaneo de documento",20,1],
   ["building-bank","Ayuda con trámites en línea",100,0]
- ]},
- {"cat":"USB 256","icono":"usb","color":"#A7BCD6","items":[]}
+ ]}
 ];
