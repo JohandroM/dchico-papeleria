@@ -116,6 +116,48 @@ header{view-transition-name:cabecera}
 @media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(6,1fr);gap:.4rem}nav{margin-left:0}}
 @media (prefers-reduced-motion:reduce){#cart{transition:none}html{scroll-behavior:auto}}
 
+/* ===== Contraste invertido en los artículos del catálogo ===== */
+:root{--card-bg:#4A2C24;--card-text:#FBF5EE;--card-muted:#E4CFC0;--card-price:#F0D5A8;--card-btn:#F0D5A8;--card-onbtn:#4A2C24;--card-sel:#5E3A2F;--card-edge:#4A2C24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card-bg:#FBF5EE;--card-text:#33201B;--card-muted:#6F5A52;--card-price:#8F3F20;--card-btn:#4A2C24;--card-onbtn:#FBF5EE;--card-sel:#EFE2D4;--card-edge:#FBF5EE}}
+:root[data-theme="dark"]{--card-bg:#FBF5EE;--card-text:#33201B;--card-muted:#6F5A52;--card-price:#8F3F20;--card-btn:#4A2C24;--card-onbtn:#FBF5EE;--card-sel:#EFE2D4;--card-edge:#FBF5EE}
+.card{background:var(--card-bg);color:var(--card-text);border:2px solid var(--card-edge);box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s}
+.card h4{color:var(--card-text)}
+.card .price{color:var(--card-price)}
+.card .tag{color:var(--card-muted)}
+.card .tag.of{color:var(--onbtn);background:var(--btn)}
+.card .pic{border-color:var(--card-edge);background:color-mix(in srgb,var(--tile) 85%,#fff);color:#33201B}
+.card select{background:var(--card-sel);color:var(--card-text);border-color:var(--card-muted)}
+.card button{background:var(--card-btn);color:var(--card-onbtn);border-color:var(--card-btn);box-shadow:none}
+.card button:active{transform:scale(.96)}
+@media (hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 11px 0 rgba(0,0,0,.28)}}
+/* ===== Categorías: 3 visibles y el resto en un menú ===== */
+.chips{position:relative}
+.mas{position:relative}
+.desp::after{content:"";display:inline-block;margin-left:.55rem;border:5px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle}
+.desp[aria-expanded="true"]::after{transform:rotate(180deg)}
+#menuCat{position:absolute;z-index:15;top:calc(100% + .45rem);left:0;min-width:250px;max-width:calc(100vw - 2rem);max-height:60vh;overflow:auto;background:var(--surface);border:2px solid var(--edge);border-radius:14px;padding:.4rem;box-shadow:0 12px 28px rgba(0,0,0,.3);animation:entra .2s ease both}
+#menuCat[hidden]{display:none}
+#menuCat button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:9px;box-shadow:none;padding:.55rem .8rem}
+#menuCat button:hover{background:color-mix(in srgb,var(--btn) 16%,var(--surface))}
+#menuCat button[aria-current="true"]{background:var(--head);color:var(--onhead)}
+/* ===== Animaciones ===== */
+@keyframes entra{from{opacity:0;transform:translateY(16px)}}
+@keyframes flota{50%{translate:0 -9px}}
+@keyframes bump{30%{transform:scale(1.2)}65%{transform:scale(.95)}}
+@keyframes hecho{40%{transform:scale(.92)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+#lista .card{animation:entra .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 50ms)}
+#lista h3.cat{animation:entra .45s ease both}
+.row{animation:entra .3s ease both}
+.tile{animation:flota 6s ease-in-out infinite}
+.tile:nth-child(2n){animation-delay:-2s}
+.tile:nth-child(3n){animation-delay:-4s}
+.bump{animation:bump .45s ease}
+.card button.hecho{animation:hecho .35s ease}
+#msg.exito{animation:pop .6s cubic-bezier(.2,1.4,.4,1);color:var(--ink)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#sonido{padding:.35rem .6rem;line-height:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -130,6 +172,7 @@ header{view-transition-name:cabecera}
   <nav aria-label="Menú">
     <a href="#inicio">Inicio</a><a href="#como">Cómo pedir</a><a href="#catalogo">Catálogo</a><a href="#politicas">Políticas</a><a href="#contacto">Contacto</a>
   </nav>
+  <button id="sonido" class="sec" type="button" aria-pressed="true" aria-label="Sonido activado" title="Sonido activado"><span data-ic="volume"></span></button>
   <button id="abrirCarro" type="button">Carrito (<span id="cuenta">0</span>)</button>
 </header>
 
@@ -235,6 +278,7 @@ header{view-transition-name:cabecera}
   </div>
 </aside>
 
+<div id="confeti" aria-hidden="true"></div>
 <script src="productos.js"></script>
 <script>
 /* ===== 1. EDITA AQUÍ: WhatsApp del negocio (código de país + número, sin signos) ===== */
@@ -254,14 +298,16 @@ var CATALOGO = window.CATALOGO || [];
 
 /* Íconos: Tabler Icons (MIT, tabler.io/icons) */
 const IC = {"angle": "<path d=\"M21 19h-18l9 -15\" /> <path d=\"M20.615 15.171h.015\" /> <path d=\"M19.515 11.771h.015\" /> <path d=\"M17.715 8.671h.015\" /> <path d=\"M15.415 5.971h.015\" />", "archive": "<path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2\" /> <path d=\"M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10\" /> <path d=\"M10 12l4 0\" />", "ballpen": "<path d=\"M14 6l7 7l-4 4\" /> <path d=\"M5.828 18.172a2.828 2.828 0 0 0 4 0l10.586 -10.586a2 2 0 0 0 0 -2.829l-1.171 -1.171a2 2 0 0 0 -2.829 0l-10.586 10.586a2.828 2.828 0 0 0 0 4\" /> <path d=\"M4 20l1.768 -1.768\" />", "bandage": "<path d=\"M14 12l0 .01\" /> <path d=\"M10 12l0 .01\" /> <path d=\"M12 10l0 .01\" /> <path d=\"M12 14l0 .01\" /> <path d=\"M4.5 12.5l8 -8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1 -7 -7\" />", "battery": "<path d=\"M6 7h11a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2\" />", "book": "<path d=\"M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /> <path d=\"M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /> <path d=\"M3 6l0 13\" /> <path d=\"M12 6l0 13\" /> <path d=\"M21 6l0 13\" />", "books": "<path d=\"M5 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14\" /> <path d=\"M9 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14\" /> <path d=\"M5 8h4\" /> <path d=\"M9 16h4\" /> <path d=\"M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041\" /> <path d=\"M14 9l4 -1\" /> <path d=\"M16 16l3.923 -.98\" />", "bottle": "<path d=\"M10 5h4v-2a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v2\" /> <path d=\"M14 3.5c0 1.626 .507 3.212 1.45 4.537l.05 .07a8.093 8.093 0 0 1 1.5 4.694v6.199a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6.2c0 -1.682 .524 -3.322 1.5 -4.693l.05 -.07a7.823 7.823 0 0 0 1.45 -4.537\" /> <path d=\"M7 14.803a2.4 2.4 0 0 0 1 -.803a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 1 -.805\" />", "box": "<path d=\"M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5\" /> <path d=\"M12 12l8 -4.5\" /> <path d=\"M12 12l0 9\" /> <path d=\"M12 12l-8 -4.5\" />", "brush": "<path d=\"M3 21v-4a4 4 0 1 1 4 4h-4\" /> <path d=\"M21 3a16 16 0 0 0 -12.8 10.2\" /> <path d=\"M21 3a16 16 0 0 1 -10.2 12.8\" /> <path d=\"M10.6 9a9 9 0 0 1 4.4 4.4\" />", "building-bank": "<path d=\"M3 21l18 0\" /> <path d=\"M3 10l18 0\" /> <path d=\"M5 6l7 -3l7 3\" /> <path d=\"M4 10l0 11\" /> <path d=\"M20 10l0 11\" /> <path d=\"M8 14l0 3\" /> <path d=\"M12 14l0 3\" /> <path d=\"M16 14l0 3\" />", "calculator": "<path d=\"M4 5a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M8 8a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1l0 -1\" /> <path d=\"M8 14l0 .01\" /> <path d=\"M12 14l0 .01\" /> <path d=\"M16 14l0 .01\" /> <path d=\"M8 17l0 .01\" /> <path d=\"M12 17l0 .01\" /> <path d=\"M16 17l0 .01\" />", "circle-dotted": "<path d=\"M7.5 4.21l0 .01\" /> <path d=\"M4.21 7.5l0 .01\" /> <path d=\"M3 12l0 .01\" /> <path d=\"M4.21 16.5l0 .01\" /> <path d=\"M7.5 19.79l0 .01\" /> <path d=\"M12 21l0 .01\" /> <path d=\"M16.5 19.79l0 .01\" /> <path d=\"M19.79 16.5l0 .01\" /> <path d=\"M21 12l0 .01\" /> <path d=\"M19.79 7.5l0 .01\" /> <path d=\"M16.5 4.21l0 .01\" /> <path d=\"M12 3l0 .01\" />", "clock": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 7v5l3 3\" />", "color-swatch": "<path d=\"M19 3h-4a2 2 0 0 0 -2 2v12a4 4 0 0 0 8 0v-12a2 2 0 0 0 -2 -2\" /> <path d=\"M13 7.35l-2 -2a2 2 0 0 0 -2.828 0l-2.828 2.828a2 2 0 0 0 0 2.828l9 9\" /> <path d=\"M7.3 13h-2.3a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h12\" /> <path d=\"M17 17l0 .01\" />", "compass": "<path d=\"M8 16l2 -6l6 -2l-2 6l-6 2\" /> <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 3l0 2\" /> <path d=\"M12 19l0 2\" /> <path d=\"M3 12l2 0\" /> <path d=\"M19 12l2 0\" />", "confetti": "<path d=\"M4 5h2\" /> <path d=\"M5 4v2\" /> <path d=\"M11.5 4l-.5 2\" /> <path d=\"M18 5h2\" /> <path d=\"M19 4v2\" /> <path d=\"M15 9l-1 1\" /> <path d=\"M18 13l2 -.5\" /> <path d=\"M18 19h2\" /> <path d=\"M19 18v2\" /> <path d=\"M14 16.518l-6.518 -6.518l-4.39 9.58a1 1 0 0 0 1.329 1.329l9.579 -4.39\" />", "copy": "<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\" /> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\" />", "devices": "<path d=\"M13 9a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1v-10\" /> <path d=\"M18 8v-3a1 1 0 0 0 -1 -1h-13a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h9\" /> <path d=\"M16 9h2\" />", "eraser": "<path d=\"M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3\" /> <path d=\"M18 13.3l-6.3 -6.3\" />", "file": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" />", "file-check": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 15l2 2l4 -4\" />", "file-stack": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4\" /> <path d=\"M5 21h14\" /> <path d=\"M5 18h14\" /> <path d=\"M5 15h14\" />", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2\" /> <path d=\"M9 9l1 0\" /> <path d=\"M9 13l6 0\" /> <path d=\"M9 17l6 0\" />", "files": "<path d=\"M15 3v4a1 1 0 0 0 1 1h4\" /> <path d=\"M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2\" /> <path d=\"M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2\" />", "folder": "<path d=\"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2\" />", "folders": "<path d=\"M9 3h3l2 2h5a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /> <path d=\"M17 16v2a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h2\" />", "headphones": "<path d=\"M4 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3\" /> <path d=\"M15 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3\" /> <path d=\"M4 15v-3a8 8 0 0 1 16 0v3\" />", "highlight": "<path d=\"M3 19h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M12.5 5.5l4 4\" /> <path d=\"M4.5 13.5l4 4\" /> <path d=\"M21 15v4h-8l4 -4l4 0\" />", "keyboard": "<path d=\"M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2l0 -8\" /> <path d=\"M6 10l0 .01\" /> <path d=\"M10 10l0 .01\" /> <path d=\"M14 10l0 .01\" /> <path d=\"M18 10l0 .01\" /> <path d=\"M6 14l0 .01\" /> <path d=\"M18 14l0 .01\" /> <path d=\"M10 14l4 .01\" />", "layers-subtract": "<path d=\"M8 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8\" /> <path d=\"M16 16v2a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h2\" />", "mail": "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" /> <path d=\"M3 7l9 6l9 -6\" />", "mouse": "<path d=\"M6 7a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-4a4 4 0 0 1 -4 -4l0 -10\" /> <path d=\"M12 7l0 4\" />", "note": "<path d=\"M13 20l7 -7\" /> <path d=\"M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7\" />", "notebook": "<path d=\"M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18\" /> <path d=\"M13 8l2 0\" /> <path d=\"M13 12l2 0\" />", "notes": "<path d=\"M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14\" /> <path d=\"M9 7l6 0\" /> <path d=\"M9 11l6 0\" /> <path d=\"M9 15l4 0\" />", "palette": "<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /> <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />", "paperclip": "<path d=\"M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5 -6.5a3 3 0 0 0 -6 -6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5 -6.5\" />", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" /> <path d=\"M13.5 6.5l4 4\" />", "photo-edit": "<path d=\"M15 8h.01\" /> <path d=\"M11 20h-4a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v4\" /> <path d=\"M4 15l4 -4c.928 -.893 2.072 -.893 3 0l3 3\" /> <path d=\"M14 14l1 -1c.31 -.298 .644 -.497 .987 -.596\" /> <path d=\"M18.42 15.61a2.1 2.1 0 0 1 2.97 2.97l-3.39 3.42h-3v-3l3.42 -3.39\" />", "pin": "<path d=\"M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4\" /> <path d=\"M9 15l-4.5 4.5\" /> <path d=\"M14.5 4l5.5 5.5\" />", "plug-connected": "<path d=\"M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5\" /> <path d=\"M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5\" /> <path d=\"M3 21l2.5 -2.5\" /> <path d=\"M18.5 5.5l2.5 -2.5\" /> <path d=\"M10 11l-2 2\" /> <path d=\"M13 14l-2 2\" />", "printer": "<path d=\"M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2\" /> <path d=\"M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4\" /> <path d=\"M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4\" />", "rectangle-vertical": "<path d=\"M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14\" />", "ruler": "<path d=\"M5 4h14a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-7a1 1 0 0 0 -1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1\" /> <path d=\"M4 8l2 0\" /> <path d=\"M4 12l3 0\" /> <path d=\"M4 16l2 0\" /> <path d=\"M8 4l0 2\" /> <path d=\"M12 4l0 3\" /> <path d=\"M16 4l0 2\" />", "ruler-2": "<path d=\"M17 3l4 4l-14 14l-4 -4l14 -14\" /> <path d=\"M16 7l-1.5 -1.5\" /> <path d=\"M13 10l-1.5 -1.5\" /> <path d=\"M10 13l-1.5 -1.5\" /> <path d=\"M7 16l-1.5 -1.5\" />", "scan": "<path d=\"M5 12h14\" /> <path d=\"M3 7v-2a2 2 0 0 1 2 -2h2\" /> <path d=\"M3 17v2a2 2 0 0 0 2 2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M17 21h2a2 2 0 0 0 2 -2v-2\" />", "scissors": "<path d=\"M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M8.6 8.6l10.4 10.4\" /> <path d=\"M8.6 15.4l10.4 -10.4\" />", "shape": "<path d=\"M3 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M3 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M17 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M5 7l0 10\" /> <path d=\"M7 5l10 0\" /> <path d=\"M7 19l10 0\" /> <path d=\"M19 7l0 10\" />", "usb": "<path d=\"M10 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /> <path d=\"M12 17v-11.5\" /> <path d=\"M7 10v3l5 3\" /> <path d=\"M12 14.5l5 -2v-2.5\" /> <path d=\"M16 10h2v-2h-2l0 2\" /> <path d=\"M6 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /> <path d=\"M10 5.5h4l-2 -2.5l-2 2.5\" />", "world": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M3.6 9h16.8\" /> <path d=\"M3.6 15h16.8\" /> <path d=\"M11.5 3a17 17 0 0 0 0 18\" /> <path d=\"M12.5 3a17 17 0 0 1 0 18\" />", "writing": "<path d=\"M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2\" /> <path d=\"M16 7h4\" /> <path d=\"M18 19h-13a2 2 0 1 1 0 -4h4a2 2 0 1 0 0 -4h-3\" />"};
-const svg = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ""}</svg>`;
+const IC2 = {"volume": "<path d=\"M15 8a5 5 0 0 1 0 8\" /> <path d=\"M17.7 5a9 9 0 0 1 0 14\" /> <path d=\"M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5\" />", "volume-off": "<path d=\"M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464\" /> <path d=\"M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615\" /> <path d=\"M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664\" /> <path d=\"M3 3l18 18\" />"};
+const svg = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || IC2[n] || ""}</svg>`;
 
 /* ===== A partir de aquí no cambies nada ===== */
 let n = 0;
 const PRODUCTOS = [];
 CATALOGO.forEach(c => c.items.forEach(([icono, nombre, precio, oferta, img]) =>
   PRODUCTOS.push({id:++n, cat:c.cat, color:c.color, icono, nombre, vars:Array.isArray(precio) ? precio : [["", precio]], oferta:!!oferta, img:img || ""})));
-const CATEGORIAS = ["Todos", ...CATALOGO.map(c => c.cat), "Ofertas"];
+const CATEGORIAS = ["Todos", "Ofertas", ...CATALOGO.map(c => c.cat)];
+const VISIBLES = 3;
 const carro = {};
 try {
   const g = JSON.parse(localStorage.getItem("dchico-carro") || "{}");
@@ -276,15 +322,18 @@ const dinero = v => "RD$ " + v.toLocaleString("es-DO");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function pintarFiltros(){
-  $("filtros").innerHTML = CATEGORIAS.map(c =>
-    `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)}</button>`).join("");
+  const vis = CATEGORIAS.slice(0, VISIBLES), mas = CATEGORIAS.slice(VISIBLES), enMas = mas.includes(filtro);
+  $("filtros").innerHTML = vis.map(c =>
+    `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)}</button>`).join("") +
+    (mas.length ? `<div class="mas"><button type="button" id="masCat" class="desp" aria-haspopup="true" aria-expanded="false" aria-pressed="${enMas}">${enMas ? esc(filtro) : "Más categorías"}</button>
+      <div id="menuCat" role="menu" hidden>${mas.map(c => `<button type="button" role="menuitem" data-cat="${esc(c)}" aria-current="${c === filtro}">${esc(c)}</button>`).join("")}</div></div>` : "");
 }
-function tarjeta(p){
+function tarjeta(p, i = 0){
   const v = p.vars;
   const sel = v.length > 1
     ? `<select aria-label="Tamaño de ${esc(p.nombre)}">${v.map((x, i) => `<option value="${i}">${esc(x[0])} · ${dinero(x[1])}</option>`).join("")}</select>`
     : "";
-  return `<article class="card">
+  return `<article class="card" style="--i:${Math.min(i, 11)}">
     <div class="pic" style="--tile:${p.color}">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}">` : svg(p.icono)}</div>
     <h4>${esc(p.nombre)}</h4>
     <span class="tag${p.oferta ? " of" : ""}">${p.oferta ? "En oferta" : esc(p.cat)}</span>
@@ -296,7 +345,7 @@ function pintarProductos(){
   const html = CATALOGO.map(c => {
     const ps = PRODUCTOS.filter(p => p.cat === c.cat &&
       (filtro === "Todos" || filtro === c.cat || (filtro === "Ofertas" && p.oferta)));
-    return ps.length ? `<h3 class="cat" style="--tile:${c.color}">${svg(c.icono)}${esc(c.cat)}</h3><div class="grid">${ps.map(tarjeta).join("")}</div>` : "";
+    return ps.length ? `<h3 class="cat" style="--tile:${c.color}">${svg(c.icono)}${esc(c.cat)}</h3><div class="grid">${ps.map((p, i) => tarjeta(p, i)).join("")}</div>` : "";
   }).join("");
   $("lista").innerHTML = html || "<p>No hay productos en esta categoría.</p>";
 }
@@ -322,18 +371,27 @@ function cambiar(id, d){
 }
 
 $("filtros").addEventListener("click", e => {
+  if (e.target.closest("#masCat")){ menuCat(); return; }
   const b = e.target.closest("[data-cat]"); if (!b) return;
   filtro = b.dataset.cat; pintarFiltros(); pintarProductos();
 });
+function menuCat(abrir){
+  const m = $("menuCat"), b = $("masCat"); if (!m || !b) return;
+  const ab = abrir ?? m.hidden;
+  m.hidden = !ab; b.setAttribute("aria-expanded", String(ab));
+}
+document.addEventListener("click", e => { if (!e.target.closest(".mas")) menuCat(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menuCat(false); });
 $("lista").addEventListener("click", e => {
   const b = e.target.closest("[data-add]"); if (!b) return;
   const s = b.closest(".card").querySelector("select");
   cambiar(b.dataset.add + ":" + (s ? s.value : 0), 1);
+  sonar("agregar"); feedbackAgregar(b);
 });
 $("items").addEventListener("click", e => {
   const m = e.target.closest("[data-mas]"), q = e.target.closest("[data-menos]");
-  if (m) cambiar(m.dataset.mas, 1);
-  if (q) cambiar(q.dataset.menos, -1);
+  if (m){ cambiar(m.dataset.mas, 1); sonar("agregar"); }
+  if (q){ cambiar(q.dataset.menos, -1); sonar("quitar"); }
 });
 let opener = null;
 function carro_(abrir){
@@ -351,7 +409,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("cart").
 $("pedido").addEventListener("submit", e => {
   e.preventDefault();
   const ids = Object.keys(carro);
-  if (!ids.length){ $("msg").textContent = "Agrega al menos un producto antes de enviar."; return; }
+  if (!ids.length){ avisoError("Agrega al menos un producto antes de enviar."); return; }
   let total = 0;
   const lineas = ids.map(id => {
     const [pid, vi] = id.split(":"), p = PRODUCTOS.find(x => x.id == pid), vv = p.vars[vi];
@@ -361,10 +419,10 @@ $("pedido").addEventListener("submit", e => {
   const dom = $("entrega").value === "Entrega a domicilio";
   const efectivo = $("pago").value === "Efectivo";
   let pagaCon = 0;
-  if (dom && !$("dir").value.trim()){ $("msg").textContent = "Escribe la dirección de entrega."; return; }
+  if (dom && !$("dir").value.trim()){ avisoError("Escribe la dirección de entrega."); return; }
   if (dom && efectivo){
     pagaCon = Number($("efectivo").value);
-    if (!pagaCon || pagaCon < total){ $("msg").textContent = "Indica con cuánto pagarás en efectivo (debe cubrir el total)."; return; }
+    if (!pagaCon || pagaCon < total){ avisoError("Indica con cuánto pagarás en efectivo (debe cubrir el total)."); return; }
   }
   const texto = [
     "Pedido D’ Chico Papelería Online", ...lineas, `Total: ${dinero(total)}`,
@@ -383,7 +441,8 @@ $("pedido").addEventListener("submit", e => {
   $("resumen").value = texto;
   $("alt").hidden = false;
   guardarPerfil();
-  window.location.href = url;
+  sonar("enviar"); celebrar();
+  setTimeout(() => { window.location.href = url; }, reducido() ? 300 : 1100);
   Object.keys(carro).forEach(k => delete carro[k]);
   try { localStorage.removeItem("dchico-carro"); } catch {}
   $("pedido").reset(); cargarPerfil(); formaPago(); pintarCarro();
@@ -400,6 +459,73 @@ function ruta(){
   const t = h && !enCatalogo ? document.getElementById(h) : null;
   if (t) t.scrollIntoView(); else window.scrollTo(0, 0);
 }
+/* ===== Sonidos (se generan en el navegador, sin archivos) ===== */
+let audio = null, sonidoOn = true;
+try { sonidoOn = localStorage.getItem("dchico-sonido") !== "0"; } catch {}
+function nota(f, t0, dur, tipo = "sine", vol = .13){
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = tipo; o.frequency.setValueAtTime(f, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0 + .015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(audio.destination); o.start(t0); o.stop(t0 + dur + .02);
+}
+function sonar(tipo){
+  if (!sonidoOn) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    const t = audio.currentTime;
+    if (tipo === "agregar"){ nota(660, t, .12); nota(990, t + .07, .16); }
+    else if (tipo === "quitar"){ nota(440, t, .1, "triangle"); nota(300, t + .06, .14, "triangle"); }
+    else if (tipo === "error"){ nota(200, t, .18, "sawtooth", .07); nota(160, t + .12, .22, "sawtooth", .07); }
+    else if (tipo === "enviar"){ [523, 659, 784, 1047].forEach((f, i) => nota(f, t + i * .11, .32)); nota(1319, t + .5, .5, "sine", .1); }
+  } catch {}
+}
+function pintarSonido(){
+  const b = $("sonido"), txt = sonidoOn ? "Sonido activado" : "Sonido desactivado";
+  b.setAttribute("aria-pressed", String(sonidoOn)); b.setAttribute("aria-label", txt); b.title = txt;
+  b.innerHTML = svg(sonidoOn ? "volume" : "volume-off");
+}
+$("sonido").addEventListener("click", () => {
+  sonidoOn = !sonidoOn;
+  try { localStorage.setItem("dchico-sonido", sonidoOn ? "1" : "0"); } catch {}
+  pintarSonido(); sonar("agregar");
+});
+pintarSonido();
+
+/* ===== Animaciones de feedback ===== */
+const reducido = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function avisoError(t){ $("msg").textContent = t; sonar("error"); }
+function feedbackAgregar(b){
+  const card = b.closest(".card"), pic = card && card.querySelector(".pic svg, .pic img");
+  if (!b._t){ b._t = b.textContent; b.textContent = "Agregado ✓"; setTimeout(() => { b.textContent = b._t; b._t = null; }, 900); }
+  b.classList.remove("hecho"); void b.offsetWidth; b.classList.add("hecho");
+  const cb = $("abrirCarro"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
+  if (reducido() || !pic || !pic.animate) return;
+  const a = pic.getBoundingClientRect(), c = cb.getBoundingClientRect(), v = pic.cloneNode(true);
+  Object.assign(v.style, {position: "fixed", left: a.left + "px", top: a.top + "px", width: a.width + "px", height: a.height + "px", zIndex: 50, pointerEvents: "none", color: "var(--btn)"});
+  document.body.appendChild(v);
+  const dx = c.left + c.width / 2 - (a.left + a.width / 2), dy = c.top + c.height / 2 - (a.top + a.height / 2);
+  v.animate([{transform: "translate(0,0) scale(1)", opacity: 1}, {transform: `translate(${dx}px,${dy}px) scale(.25)`, opacity: .2}],
+    {duration: 650, easing: "cubic-bezier(.5,0,.75,.3)"}).onfinish = () => v.remove();
+}
+function celebrar(){
+  const msg = $("msg"); msg.classList.remove("exito"); void msg.offsetWidth; msg.classList.add("exito");
+  if (reducido() || !document.body.animate) return;
+  const colores = ["#B4532F", "#E3C16F", "#A9BFA0", "#E4B1B6", "#A7BCD6"], cont = $("confeti");
+  for (let i = 0; i < 36; i++){
+    const p = document.createElement("i");
+    Object.assign(p.style, {position: "absolute", left: "50%", top: "60%", width: "9px", height: "14px", background: colores[i % colores.length], borderRadius: "2px"});
+    cont.appendChild(p);
+    const ang = (Math.random() * 140 + 20) * Math.PI / 180, f = 160 + Math.random() * 260, lado = Math.random() < .5 ? -1 : 1;
+    p.animate([{transform: "translate(0,0) rotate(0)", opacity: 1},
+      {transform: `translate(${Math.cos(ang) * f * lado}px,${-Math.sin(ang) * f}px) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: .6},
+      {transform: `translate(${Math.cos(ang) * f * lado * 1.1}px,${-Math.sin(ang) * f + 260}px) rotate(720deg)`, opacity: 0}],
+      {duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.3,1)"}).onfinish = () => p.remove();
+  }
+}
+
 function formatoTel(v){
   const d = String(v).replace(/\D/g, "").slice(0, 10);
   return d.length > 6 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
