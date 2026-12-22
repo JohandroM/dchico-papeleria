@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>D’ Chico Papelería Online</title>
+<title>D’ Chico Internet Y Papelería Online</title>
 <meta name="claude:search" content="Tienda en línea de D’ Chico Internet y Papelería, San Juan de la Maguana. Catálogo de útiles escolares, oficina, impresiones y servicios de internet con carrito y pedido por WhatsApp. Diseño con paleta suave y cálida de crema, terracota y cacao con tonos salvia, rosa y azul apagados, con íconos.">
 <meta name="theme-color" content="#4A2C24">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23D8875E%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2210%22%20width%3D%2236%22%20height%3D%2244%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%234A2C24%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M27%2022h7a10%2010%200%200%201%200%2020h-7z%22%20fill%3D%22none%22%20stroke%3D%22%234A2C24%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20fill%3D%22%234A2C24%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2220%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2244%22%20r%3D%223.5%22/%3E%3C/g%3E%3C/svg%3E">
@@ -165,9 +165,9 @@ header{view-transition-name:cabecera}
 <a class="skip" href="#principal">Saltar al contenido</a>
 <div id="app">
 <header>
-  <a class="marca" href="#inicio" aria-label="D’ Chico, ir al inicio">
-    <svg class="logo" role="img" aria-label="Logo de D’ Chico"><use href="#logo"/></svg>
-    <span><span class="brand">D’ Chico</span><span class="sub">Internet y Papelería</span></span>
+  <a class="marca" href="#inicio" aria-label="D’ Chico Internet y Papeleria, ir al inicio">
+    <svg class="logo" role="img" aria-label="Logo de D’ Chico Internet y Papeleria"><use href="#logo"/></svg>
+    <span><span class="brand">D’ Chico Internet y Papeleria</span><span class="sub">Internet y Papelería</span></span>
   </a>
   <nav aria-label="Menú">
     <a href="#inicio">Inicio</a><a href="#como">Cómo pedir</a><a href="#catalogo">Catálogo</a><a href="#politicas">Políticas</a><a href="#contacto">Contacto</a>
@@ -181,7 +181,7 @@ header{view-transition-name:cabecera}
 <section class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <svg class="logo" role="img" aria-label="Logo de D’ Chico"><use href="#logo"/></svg>
+      <svg class="logo" role="img" aria-label="Logo de D’ Chico Internet y Papeleria"><use href="#logo"/></svg>
       <h1>Todo para tu clase, <mark>a un clic.</mark></h1>
       <p>Útiles escolares, material de oficina, impresiones y servicios de internet en San Juan de la Maguana. Elige en línea y retira en tienda o pide entrega.</p>
       <div class="btns"><a class="btn" href="#catalogo"><span class="vt">Ver catálogo</span></a><a class="btn sec" href="#como">Cómo pedir</a></div>
@@ -425,7 +425,7 @@ $("pedido").addEventListener("submit", e => {
     if (!pagaCon || pagaCon < total){ avisoError("Indica con cuánto pagarás en efectivo (debe cubrir el total)."); return; }
   }
   const texto = [
-    "Pedido D’ Chico Papelería Online", ...lineas, `Total: ${dinero(total)}`,
+    "Pedido D’ Chico Internet y Papeleria", ...lineas, `Total: ${dinero(total)}`,
     `Nombre: ${$("nombre").value.trim()}`, `Teléfono: ${$("tel").value.trim()}`,
     `Entrega: ${$("entrega").value}` + (dom ? ` (${$("dir").value.trim()})` : ""),
     `Pago: ${$("pago").value}`,
